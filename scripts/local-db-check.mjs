@@ -209,7 +209,7 @@ const admin = call("POST", "api/admin/login", {
 check(
     "The default admin login works",
     admin.status === 200 &&
-    admin.data.admin.name === "Richfield EDT900 Administrator"
+    admin.data.admin.name === "SACNASP Simulation Games Administrator"
 );
 
 const personal = call("POST", "api/admin/login", {

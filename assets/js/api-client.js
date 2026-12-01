@@ -28,7 +28,7 @@
         localMode = true;
 
         console.info(
-            "Richfield EDT900: no game server found, using the " +
+            "SACNASP Simulation Games: no game server found, using the " +
             "browser database instead. Reason: " +
             (reason || "unreachable")
         );
@@ -175,7 +175,7 @@
         /** Downloads a CSV export in whichever mode is active. */
         downloadCsv(view) {
             const name =
-                "edt900-game-simulations-" +
+                "sacnasp-simulation-games-" +
                 (view || "summary") +
                 ".csv";
 

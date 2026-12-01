@@ -695,7 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
             subtitle: cleanText(source.subtitle),
             module: cleanText(
                 source.module,
-                "Emerging & Disruptive Technology 900"
+                "SACNASP Simulation Games"
             ),
             currency: cleanText(
                 source.scoring_currency ||

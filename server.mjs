@@ -120,7 +120,7 @@ const api = createApi({
 
         adminLogins: ADMIN_LOGINS,
 
-        siteName: "Richfield EDT900 Game Simulations",
+        siteName: "SACNASP Simulation Games",
 
         publishedRoot: ROOT,
         publishedFiles: PUBLISHED_FILES

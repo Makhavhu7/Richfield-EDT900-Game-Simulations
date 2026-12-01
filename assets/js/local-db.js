@@ -78,7 +78,7 @@
         {
             username: "admin",
             password: "EDT900@2026",
-            name: "Richfield EDT900 Administrator",
+            name: "SACNASP Simulation Games Administrator",
             role: "owner"
         },
         {
@@ -581,7 +581,7 @@
         if (route === "api/health") {
             return json(200, {
                 ok: true,
-                service: "Richfield EDT900 Game Simulations (local browser database)",
+                service: "SACNASP Simulation Games (local browser database)",
                 maximumTotal: MAXIMUM.total
             });
         }

@@ -397,7 +397,7 @@ check(
     gamePage.status === 200 &&
     String(gamePage.headers["content-type"] || "")
         .startsWith("text/html") &&
-    gamePage.text.includes("EDT900"),
+    gamePage.text.includes("SACNASP"),
     gamePage.status + " " + gamePage.headers["content-type"]
 );
 
@@ -406,7 +406,7 @@ const gameHtml = await invoke("GET", "/game.html");
 check(
     "A direct game.html request is served as well",
     gameHtml.status === 200 &&
-    gameHtml.text.includes("EDT900"),
+    gameHtml.text.includes("SACNASP"),
     gameHtml.status + " len " + gameHtml.text.length
 );
 
@@ -645,7 +645,7 @@ const bundleOnlyPage = await bundleOnlyApi.handle({
 check(
     "The copy alone is enough to serve a page",
     bundleOnlyPage.status === 200 &&
-    bundleOnlyPage.text.includes("EDT900"),
+    bundleOnlyPage.text.includes("SACNASP"),
     bundleOnlyPage.status + " len " +
     String(bundleOnlyPage.text || "").length
 );

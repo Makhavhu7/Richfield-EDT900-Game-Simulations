@@ -78,7 +78,7 @@ function getApi() {
 
                 adminLogins: ADMIN_LOGINS,
 
-                siteName: "Richfield EDT900 Game Simulations",
+                siteName: "SACNASP Simulation Games",
 
                 publishedRoot: publishedRoot(),
                 publishedFiles: PUBLISHED_FILES

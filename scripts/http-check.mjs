@@ -184,10 +184,10 @@ console.log("Pages");
 const home = await send("GET", "/");
 
 check(
-    "The home page is the EDT900 game simulations poster",
+    "The home page is the SACNASP simulation games poster",
     home.status === 200 &&
     home.text.includes(
-        "<title>EDT900 Game Simulations | Richfield</title>"
+        "<title>Simulation Games | SACNASP</title>"
     ) &&
     home.text.includes("CALLING ALL") &&
     home.text.includes("register.html") &&
