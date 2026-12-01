@@ -1,0 +1,320 @@
+{
+  "simulation": {
+    "id": "sacnasp-water-security-2026",
+    "slug": "water-security",
+    "title": "Water Security",
+    "subtitle": "Where is the district losing water?",
+    "version": "1.0.0",
+    "mode": "decision",
+    "organisation": "South African Council for Natural Scientific Professions (SACNASP)",
+    "workshop": "Future Scientist Hub | Science Forum South Africa 2026",
+    "location": "CSIR International Convention Centre, Pretoria, South Africa",
+    "scheduled_for": "2026-12-02",
+    "language": "en-ZA",
+    "case_location": {
+      "locality": "Gqeberha, Nelson Mandela Bay",
+      "province": "Eastern Cape",
+      "country": "South Africa"
+    },
+    "visitor_role": "Water resource scientist investigating a municipal supply zone",
+    "data_classification": "Fictional exhibition cases, measurements and AI outputs",
+    "instructions": [
+      "Read the AI introduction, then examine the case and choose one response.",
+      "Explain the evidence behind your choice before feedback is revealed."
+    ],
+    "presentation": {
+      "field_order": [
+        "ai_introduction",
+        "case_text",
+        "prompt",
+        "options"
+      ],
+      "legacy_scenario": "The scenario field combines the AI introduction and case for players that display a single scenario."
+    },
+    "scoring": {
+      "type": "per_option_points",
+      "question_count": 5,
+      "stage_count": 3,
+      "maximum_score": 20,
+      "points_per_question_max": 4,
+      "score_source": "options[].points",
+      "correct_answer_field": "options[].is_correct",
+      "feedback_timing": "after_submission",
+      "facilitator_guidance": "For a partial-credit numerical or evidence-interpretation answer, ask what the selected quantity or observation actually measures. Award its two points in facilitated scoring only if the participant explains that distinction."
+    },
+    "facilitator": {
+      "debrief_questions": [
+        "Which part of the AI output did you rely on, and what evidence would make you change your decision?"
+      ]
+    },
+    "stages": [
+      {
+        "id": "stage-1",
+        "title": "Investigate",
+        "difficulty": 1,
+        "mission": "Examine the evidence and decide what to check.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "W1",
+            "sequence": 1,
+            "title": "The apparent loss",
+            "type": "multiple_choice",
+            "ai_introduction": "A water-loss model flags unusual differences between inlet readings and customer meter totals.",
+            "case_text": "Over one week the inlet recorded 1,000 kL, customer meters recorded 720 kL and the reservoir inside the zone gained 120 kL.",
+            "scenario": "AI in this decision\nA water-loss model flags unusual differences between inlet readings and customer meter totals.\n\nOver one week the inlet recorded 1,000 kL, customer meters recorded 720 kL and the reservoir inside the zone gained 120 kL.",
+            "prompt": "What volume should the investigation account for first?",
+            "options": [
+              {
+                "id": "A",
+                "text": "280 kL, the difference between inlet and customer readings.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This is the gross meter gap before the increase in stored water is accounted for."
+              },
+              {
+                "id": "B",
+                "text": "120 kL, the increase recorded at the zone reservoir.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "This water has a known destination within the zone."
+              },
+              {
+                "id": "C",
+                "text": "400 kL, the meter gap plus the storage increase.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Adding stored water counts it as a loss when it explains part of the gap."
+              },
+              {
+                "id": "D",
+                "text": "160 kL, the gap after allowing for stored water.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "1,000 − 720 − 120 = 160 kL unexplained. Further investigation must establish its cause."
+              }
+            ],
+            "correct_option_id": "D",
+            "maximum_points": 4,
+            "explanation": "1,000 − 720 − 120 = 160 kL unexplained. Further investigation must establish its cause.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "W2",
+            "sequence": 2,
+            "title": "The 02h00 flow",
+            "type": "multiple_choice",
+            "ai_introduction": "A model learns the zone’s typical overnight demand and issues a possible leak alert when inflow remains unusually high.",
+            "case_text": "At 02h00, inflow is 28 kL per hour. A clinic and laundry both operate at night, and their hourly meter records are available.",
+            "scenario": "AI in this decision\nA model learns the zone’s typical overnight demand and issues a possible leak alert when inflow remains unusually high.\n\nAt 02h00, inflow is 28 kL per hour. A clinic and laundry both operate at night, and their hourly meter records are available.",
+            "prompt": "Which check best estimates unexplained overnight flow?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Compare overnight inflow with a similarly sized residential zone elsewhere in the municipality.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "A residential comparison may have a very different mix of night users."
+              },
+              {
+                "id": "B",
+                "text": "Align both users’ readings with recorded inlet flow and overnight storage changes.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Time-aligned demand and storage readings establish how much water remains unexplained."
+              },
+              {
+                "id": "C",
+                "text": "Subtract average daily use divided by 24 for each of the two users.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This accounts for known users but assumes their demand is uniform throughout the day."
+              },
+              {
+                "id": "D",
+                "text": "Repeat the inlet measurement on another night using the same field crew.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Repetition checks persistence without accounting for legitimate night demand."
+              }
+            ],
+            "correct_option_id": "B",
+            "maximum_points": 4,
+            "explanation": "Time-aligned demand and storage readings establish how much water remains unexplained.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "Act",
+        "difficulty": 2,
+        "mission": "Choose an intervention under a local constraint.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "W3",
+            "sequence": 3,
+            "title": "One crew this afternoon",
+            "type": "multiple_choice",
+            "ai_introduction": "An AI tool compares pipe recordings with previously confirmed leaks and highlights one recording on a 600-metre pipe section.",
+            "case_text": "A calibrated meter confirms excess flow in the eastern branch. Digging at the loudest point would exhaust the repair budget.",
+            "scenario": "AI in this decision\nAn AI tool compares pipe recordings with previously confirmed leaks and highlights one recording on a 600-metre pipe section.\n\nA calibrated meter confirms excess flow in the eastern branch. Digging at the loudest point would exhaust the repair budget.",
+            "prompt": "What should the crew do to narrow the location?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Repeat overnight monitoring at the zone inlet before committing the field crew.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Zone inflow cannot identify a location along this section."
+              },
+              {
+                "id": "B",
+                "text": "Excavate at the loudest point and inspect the exposed section of pipe.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "The sound offers a lead, but one recording is weak grounds for spending the full budget."
+              },
+              {
+                "id": "C",
+                "text": "Take paired acoustic readings along the section to refine the leak location.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Comparing signals at known positions helps locate the source before excavation."
+              },
+              {
+                "id": "D",
+                "text": "Inspect the oldest branch connections for visible signs of surface water.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Pipe age and surface signs can miss a concealed leak elsewhere along the section."
+              }
+            ],
+            "correct_option_id": "C",
+            "maximum_points": 4,
+            "explanation": "Comparing signals at known positions helps locate the source before excavation.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "W4",
+            "sequence": 4,
+            "title": "Did the repair work?",
+            "type": "multiple_choice",
+            "ai_introduction": "A model detects a fall in inlet flow on the repair date and attributes the change to the completed work order.",
+            "case_text": "Night inflow fell by 9 kL per hour. The laundry used 7 kL per hour less. Pressure, storage and other demand were comparable.",
+            "scenario": "AI in this decision\nA model detects a fall in inlet flow on the repair date and attributes the change to the completed work order.\n\nNight inflow fell by 9 kL per hour. The laundry used 7 kL per hour less. Pressure, storage and other demand were comparable.",
+            "prompt": "Which provisional repair saving goes in the report?",
+            "options": [
+              {
+                "id": "A",
+                "text": "2 kL per hour, accounting for the change in laundry use.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "The net estimate is 9 − 7 = 2 kL per hour under the stated conditions."
+              },
+              {
+                "id": "B",
+                "text": "9 kL per hour, using the observed fall at the zone inlet.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This is the gross fall. Part is independently explained by lower laundry demand."
+              },
+              {
+                "id": "C",
+                "text": "7 kL per hour, using the independently verified customer meter reading.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "The customer reading measures the change in laundry use rather than the repair effect."
+              },
+              {
+                "id": "D",
+                "text": "8 kL per hour, averaging the inlet and customer meter changes.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "These figures describe different components of the water balance and should not be averaged."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "The net estimate is 9 − 7 = 2 kL per hour under the stated conditions.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "Defend",
+        "difficulty": 3,
+        "mission": "Defend a professional recommendation.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "W5",
+            "sequence": 5,
+            "title": "Can you promise a ten-month payback?",
+            "type": "multiple_choice",
+            "ai_introduction": "A forecasting model extends recent water savings into the future to estimate when their value will cover the repair cost.",
+            "case_text": "The repair cost R48,000. A sustained 2 kL-per-hour saving would recover that cost in roughly ten months. Only three post-repair nights have been observed.",
+            "scenario": "AI in this decision\nA forecasting model extends recent water savings into the future to estimate when their value will cover the repair cost.\n\nThe repair cost R48,000. A sustained 2 kL-per-hour saving would recover that cost in roughly ten months. Only three post-repair nights have been observed.",
+            "prompt": "Which statement can the scientist sign?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Commit to ten-month payback and schedule a review at the end of the year.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Three nights cannot establish that the saving will persist for ten months."
+              },
+              {
+                "id": "B",
+                "text": "Report the three-night saving and defer discussion of likely cost recovery.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This communicates the observed evidence but omits a useful conditional estimate."
+              },
+              {
+                "id": "C",
+                "text": "Calculate payback using the full reduction measured at the zone inlet.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Gross inlet change includes the independently observed change in laundry demand."
+              },
+              {
+                "id": "D",
+                "text": "Give a conditional ten-month estimate and schedule a check on sustained savings.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "The estimate answers the funding question while making its key assumption testable."
+              }
+            ],
+            "correct_option_id": "D",
+            "maximum_points": 4,
+            "explanation": "The estimate answers the funding question while making its key assumption testable.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      }
+    ]
+  }
+}

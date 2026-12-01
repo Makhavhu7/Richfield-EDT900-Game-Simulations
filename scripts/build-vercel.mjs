@@ -69,11 +69,11 @@ const REQUIRED = [
     "assets/js/local-db.js",
     "assets/js/quiz-games.js",
     "assets/js/admin.js",
-    "assets/data/EDT900_Simulation_0_AI_Detective.json",
-    "assets/data/EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json",
-    "assets/data/EDT900_Major_Simulation_2_Africa_2035_Boardroom.json",
-    "assets/data/EDT900_Simulation_0_Makeup_AI_Detective_Second_Shift.json",
-    "assets/data/EDT900_Major_Simulation_1_Makeup_Gauteng_Water_Resilience_Challenge.json"
+    "assets/data/01_green-economy.json",
+    "assets/data/02_digital-data.json",
+    "assets/data/03_water-security.json",
+    "assets/data/04_sustainable-resources.json",
+    "assets/data/05_resilient-communities.json"
 ];
 
 function copyFile(from, to) {

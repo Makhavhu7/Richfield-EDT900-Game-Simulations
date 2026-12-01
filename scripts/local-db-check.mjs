@@ -93,7 +93,7 @@ const health = call("GET", "api/health");
 check(
     "GET api/health answers locally",
     health.status === 200 &&
-    health.data.maximumTotal === 660
+    health.data.maximumTotal === 100
 );
 
 const weak = call("POST", "api/register", {
@@ -119,7 +119,7 @@ check(
     "A player can register and is signed in straight away",
     register.status === 201 &&
     register.data.ok === true &&
-    register.data.user.points.maximum === 660 &&
+    register.data.user.points.maximum === 100 &&
     storage.size() > 0
 );
 
@@ -145,50 +145,50 @@ check(
 
 const answer = call("POST", "api/answers", {
     gameId: "sim0",
-    questionId: "S1P1",
+    questionId: "G1",
     answer: "C",
-    points: 10,
-    maximum: 10,
+    points: 4,
+    maximum: 4,
     correct: true
 });
 
 check(
     "A correct answer is recorded with its AfriCOIN",
     answer.status === 200 &&
-    answer.data.awarded === 10 &&
-    answer.data.user.points.games.sim0.points === 10
+    answer.data.awarded === 4 &&
+    answer.data.user.points.games.sim0.points === 4
 );
 
 const retry = call("POST", "api/answers", {
     gameId: "sim0",
-    questionId: "S1P1",
-    answer: "A",
+    questionId: "G1",
+    answer: "B",
     points: 0,
-    maximum: 10,
+    maximum: 4,
     correct: false
 });
 
 check(
-    "A wrong retry keeps the best 10 AfriCOIN",
+    "A wrong retry keeps the best 4 AfriCOIN",
     retry.data.awarded === 0 &&
-    retry.data.record.points === 10 &&
+    retry.data.record.points === 4 &&
     retry.data.record.plays === 2 &&
-    retry.data.user.points.total === 10
+    retry.data.user.points.total === 4
 );
 
 const round = call("POST", "api/answers", {
     gameId: "sim1",
-    questionId: "L2P1",
+    questionId: "D1",
     answer: "B",
-    points: 20,
-    maximum: 20,
-    correct: true
+    points: 2,
+    maximum: 4,
+    correct: false
 });
 
 check(
-    "A Simulation 1 answer is recorded",
-    round.data.user.points.games.sim1.points === 20 &&
-    round.data.user.points.total === 30
+    "A partly right Simulation 2 answer is recorded",
+    round.data.user.points.games.sim1.points === 2 &&
+    round.data.user.points.total === 6
 );
 
 const adminBad = call("POST", "api/admin/login", {
@@ -229,7 +229,7 @@ check(
     "The admin sees every student with their AfriCOIN",
     users.status === 200 &&
     users.data.users.length === 1 &&
-    users.data.users[0].points.total === 30 &&
+    users.data.users[0].points.total === 6 &&
     users.data.summary.users === 1,
     JSON.stringify(users.data.users && users.data.users.length)
 );
@@ -275,9 +275,9 @@ const login = call("POST", "api/login", {
 });
 
 check(
-    "The student can sign in again and still has 30 AfriCOIN",
+    "The student can sign in again and still has 6 AfriCOIN",
     login.status === 200 &&
-    login.data.user.points.total === 30
+    login.data.user.points.total === 6
 );
 
 console.log(

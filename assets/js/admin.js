@@ -68,11 +68,11 @@
     lockRow.id = "adminLocks";
 
     const LOCK_LABELS = {
-        sim0: "Simulation 0",
-        sim1: "Simulation 1",
-        sim2: "Simulation 2",
-        sim3: "Make-up 0",
-        sim4: "Make-up 1"
+        sim0: "1 · Green Economy",
+        sim1: "2 · Digital & Data",
+        sim2: "3 · Water Security",
+        sim3: "4 · Sustainable Resources",
+        sim4: "5 · Resilient Communities"
     };
 
     lockRow.innerHTML = Object.entries(LOCK_LABELS)
@@ -81,7 +81,7 @@
                 '<button class="admin-lock" type="button" data-lock="' +
                 gameId +
                 '" aria-pressed="false">' +
-                label +
+                api.escapeHtml(label) +
                 ': <strong>open</strong></button>'
         )
         .join("");

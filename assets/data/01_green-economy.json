@@ -1,0 +1,320 @@
+{
+  "simulation": {
+    "id": "sacnasp-green-economy-2026",
+    "slug": "green-economy",
+    "title": "Green Economy",
+    "subtitle": "Can a school prove its solar savings?",
+    "version": "1.0.0",
+    "mode": "decision",
+    "organisation": "South African Council for Natural Scientific Professions (SACNASP)",
+    "workshop": "Future Scientist Hub | Science Forum South Africa 2026",
+    "location": "CSIR International Convention Centre, Pretoria, South Africa",
+    "scheduled_for": "2026-12-02",
+    "language": "en-ZA",
+    "case_location": {
+      "locality": "eMalahleni",
+      "province": "Mpumalanga",
+      "country": "South Africa"
+    },
+    "visitor_role": "Environmental scientist advising a school governing body",
+    "data_classification": "Fictional exhibition cases, measurements and AI outputs",
+    "instructions": [
+      "Read the AI introduction, then examine the case and choose one response.",
+      "Explain the evidence behind your choice before feedback is revealed."
+    ],
+    "presentation": {
+      "field_order": [
+        "ai_introduction",
+        "case_text",
+        "prompt",
+        "options"
+      ],
+      "legacy_scenario": "The scenario field combines the AI introduction and case for players that display a single scenario."
+    },
+    "scoring": {
+      "type": "per_option_points",
+      "question_count": 5,
+      "stage_count": 3,
+      "maximum_score": 20,
+      "points_per_question_max": 4,
+      "score_source": "options[].points",
+      "correct_answer_field": "options[].is_correct",
+      "feedback_timing": "after_submission",
+      "facilitator_guidance": "For a partial-credit numerical or evidence-interpretation answer, ask what the selected quantity or observation actually measures. Award its two points in facilitated scoring only if the participant explains that distinction."
+    },
+    "facilitator": {
+      "debrief_questions": [
+        "Which part of the AI output did you rely on, and what evidence would make you change your decision?"
+      ]
+    },
+    "stages": [
+      {
+        "id": "stage-1",
+        "title": "Investigate",
+        "difficulty": 1,
+        "mission": "Examine the evidence and decide what to check.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "G1",
+            "sequence": 1,
+            "title": "The missing school days",
+            "type": "multiple_choice",
+            "ai_introduction": "Energy forecasting uses past operating patterns to estimate fuel needs without solar. The dashboard flags a 30% fall in diesel purchases.",
+            "case_text": "Diesel fell from 1,000 to 700 litres across periods of 20 and 14 teaching days. Each had 40 hours of grid interruption. The timing of outages has yet to be checked.",
+            "scenario": "AI in this decision\nEnergy forecasting uses past operating patterns to estimate fuel needs without solar. The dashboard flags a 30% fall in diesel purchases.\n\nDiesel fell from 1,000 to 700 litres across periods of 20 and 14 teaching days. Each had 40 hours of grid interruption. The timing of outages has yet to be checked.",
+            "prompt": "Which comparison would best isolate solar’s contribution?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Compare litres per teaching day across the two reporting periods.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Both periods average 50 litres per teaching day. This adjusts for attendance days but leaves outage timing unresolved."
+              },
+              {
+                "id": "B",
+                "text": "Compare litres per outage hour over each full reporting period.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "An interruption after school hours can require much less diesel than one during lessons."
+              },
+              {
+                "id": "C",
+                "text": "Match occupied outage hours with similar loads and compare diesel use.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Matching occupancy and demand makes diesel use with and without solar more comparable."
+              },
+              {
+                "id": "D",
+                "text": "Compare spending after adjusting both invoices to the same diesel price.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "A price adjustment clarifies expenditure but cannot separate solar effects from timetable changes."
+              }
+            ],
+            "correct_option_id": "C",
+            "maximum_points": 4,
+            "explanation": "Matching occupancy and demand makes diesel use with and without solar more comparable.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "G2",
+            "sequence": 2,
+            "title": "Two meters disagree",
+            "type": "multiple_choice",
+            "ai_introduction": "An anomaly detector compares inverter and grid readings. It flags a gap when their usual relationship changes.",
+            "case_text": "At noon the inverter shows 18 kW of solar generation. Grid imports fall by only 8 kW. A contractor describes the remaining 10 kW as lost.",
+            "scenario": "AI in this decision\nAn anomaly detector compares inverter and grid readings. It flags a gap when their usual relationship changes.\n\nAt noon the inverter shows 18 kW of solar generation. Grid imports fall by only 8 kW. A contractor describes the remaining 10 kW as lost.",
+            "prompt": "What would you check first?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Calculate expected panel output using the solar conditions recorded at noon.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "This tests panel performance but does not reconcile energy flows inside the school."
+              },
+              {
+                "id": "B",
+                "text": "Align both meter times and check school load and battery charging.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Extra demand, charging or mismatched intervals could explain the gap without an electrical loss."
+              },
+              {
+                "id": "C",
+                "text": "Compare both meters during a quiet weekend with the battery disconnected.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "A controlled test is useful, but different operating conditions cannot reconstruct the noon event."
+              },
+              {
+                "id": "D",
+                "text": "Inspect monthly electricity bills for a corresponding gap in purchased energy.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Monthly totals conceal short changes in load and battery behaviour."
+              }
+            ],
+            "correct_option_id": "B",
+            "maximum_points": 4,
+            "explanation": "Extra demand, charging or mismatched intervals could explain the gap without an electrical loss.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "Act",
+        "difficulty": 2,
+        "mission": "Choose an intervention under a local constraint.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "G3",
+            "sequence": 3,
+            "title": "The expensive battery",
+            "type": "multiple_choice",
+            "ai_introduction": "A demand model estimates the battery capacity needed for the school’s lunchtime peak using its current timetable.",
+            "case_text": "The kitchen and laboratory overlap for 45 minutes. Staff can shift one activity by an hour. A battery would use the entire R90,000 budget.",
+            "scenario": "AI in this decision\nA demand model estimates the battery capacity needed for the school’s lunchtime peak using its current timetable.\n\nThe kitchen and laboratory overlap for 45 minutes. Staff can shift one activity by an hour. A battery would use the entire R90,000 budget.",
+            "prompt": "Which trial best establishes whether the battery is justified?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Move the laboratory session and compare the next two electricity bills.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This tests a real change, but bills combine the lunchtime peak with other changes over the month."
+              },
+              {
+                "id": "B",
+                "text": "Hire a battery for a week and record how often it discharges.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Discharge demonstrates use but does not establish how much demand could be shifted at lower cost."
+              },
+              {
+                "id": "C",
+                "text": "Obtain a second battery quotation using the highest recorded lunchtime load.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "A quotation compares prices while taking the disputed peak as fixed."
+              },
+              {
+                "id": "D",
+                "text": "Stagger the activities on matched days and meter the remaining peak.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "This measures the demand the timetable can remove and the peak a battery would still need to cover."
+              }
+            ],
+            "correct_option_id": "D",
+            "maximum_points": 4,
+            "explanation": "This measures the demand the timetable can remove and the peak a battery would still need to cover.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "G4",
+            "sequence": 4,
+            "title": "Who owns the saving?",
+            "type": "multiple_choice",
+            "ai_introduction": "A model uses half-hourly readings to estimate electricity use under earlier school operating arrangements.",
+            "case_text": "Kitchen staff changed cooking times halfway through the solar trial. Both the inverter and the kitchen have half-hourly records. The funder requests savings attributable to solar alone.",
+            "scenario": "AI in this decision\nA model uses half-hourly readings to estimate electricity use under earlier school operating arrangements.\n\nKitchen staff changed cooking times halfway through the solar trial. Both the inverter and the kitchen have half-hourly records. The funder requests savings attributable to solar alone.",
+            "prompt": "Which estimate do you submit?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Use matched load periods and separate the effect of the timetable change.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Comparable periods and separate estimates address the competing explanation for the reduction."
+              },
+              {
+                "id": "B",
+                "text": "Report combined project savings and identify both operational changes in the report.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Transparent reporting is useful, but a combined estimate does not answer the attribution question."
+              },
+              {
+                "id": "C",
+                "text": "Value measured solar generation at the school’s average electricity tariff.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Generation value is different from diesel avoided under the revised school timetable."
+              },
+              {
+                "id": "D",
+                "text": "Compare diesel consumption before installation with consumption over the following full term.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "The term comparison credits simultaneous changes to the installation."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "Comparable periods and separate estimates address the competing explanation for the reduction.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "Defend",
+        "difficulty": 3,
+        "mission": "Defend a professional recommendation.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "G5",
+            "sequence": 5,
+            "title": "The provincial announcement",
+            "type": "multiple_choice",
+            "ai_introduction": "A writing assistant converts the project dashboard into a headline for a provincial funder. The scientist must approve its wording.",
+            "case_text": "The draft claims a 30% solar saving. Matched observations support 18–24% at this school. Two other participating schools have supplied no measurements.",
+            "scenario": "AI in this decision\nA writing assistant converts the project dashboard into a headline for a provincial funder. The scientist must approve its wording.\n\nThe draft claims a 30% solar saving. Matched observations support 18–24% at this school. Two other participating schools have supplied no measurements.",
+            "prompt": "Which public statement can you defend?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Diesel purchases fell by 30% at the pilot school during the reporting period.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This accurately describes purchases but leaves the reader without an estimate of solar’s contribution."
+              },
+              {
+                "id": "B",
+                "text": "Schools adopting this design can expect diesel savings of approximately 21% during comparable terms.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "One site cannot establish an expected saving for other schools."
+              },
+              {
+                "id": "C",
+                "text": "At the pilot school, the estimated solar savings were 18–24% during matched periods.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "This ties the attribution, range and scope directly to the observations."
+              },
+              {
+                "id": "D",
+                "text": "Across the three participating schools, the pilot indicates potential diesel savings of up to 30%.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "The other schools provided no observations and the 30% figure is a gross change."
+              }
+            ],
+            "correct_option_id": "C",
+            "maximum_points": 4,
+            "explanation": "This ties the attribution, range and scope directly to the observations.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      }
+    ]
+  }
+}

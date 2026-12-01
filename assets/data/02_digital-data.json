@@ -1,0 +1,320 @@
+{
+  "simulation": {
+    "id": "sacnasp-digital-data-2026",
+    "slug": "digital-data",
+    "title": "Digital & Data",
+    "subtitle": "Which neighbourhoods disappear from a heat map?",
+    "version": "1.0.0",
+    "mode": "decision",
+    "organisation": "South African Council for Natural Scientific Professions (SACNASP)",
+    "workshop": "Future Scientist Hub | Science Forum South Africa 2026",
+    "location": "CSIR International Convention Centre, Pretoria, South Africa",
+    "scheduled_for": "2026-12-02",
+    "language": "en-ZA",
+    "case_location": {
+      "locality": "City of Tshwane",
+      "province": "Gauteng",
+      "country": "South Africa"
+    },
+    "visitor_role": "Spatial data scientist advising a municipal planning team",
+    "data_classification": "Fictional exhibition cases, measurements and AI outputs",
+    "instructions": [
+      "Read the AI introduction, then examine the case and choose one response.",
+      "Explain the evidence behind your choice before feedback is revealed."
+    ],
+    "presentation": {
+      "field_order": [
+        "ai_introduction",
+        "case_text",
+        "prompt",
+        "options"
+      ],
+      "legacy_scenario": "The scenario field combines the AI introduction and case for players that display a single scenario."
+    },
+    "scoring": {
+      "type": "per_option_points",
+      "question_count": 5,
+      "stage_count": 3,
+      "maximum_score": 20,
+      "points_per_question_max": 4,
+      "score_source": "options[].points",
+      "correct_answer_field": "options[].is_correct",
+      "feedback_timing": "after_submission",
+      "facilitator_guidance": "For a partial-credit numerical or evidence-interpretation answer, ask what the selected quantity or observation actually measures. Award its two points in facilitated scoring only if the participant explains that distinction."
+    },
+    "facilitator": {
+      "debrief_questions": [
+        "Which part of the AI output did you rely on, and what evidence would make you change your decision?"
+      ]
+    },
+    "stages": [
+      {
+        "id": "stage-1",
+        "title": "Investigate",
+        "difficulty": 1,
+        "mission": "Examine the evidence and decide what to check.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "D1",
+            "sequence": 1,
+            "title": "Eight reports versus eighty",
+            "type": "multiple_choice",
+            "ai_introduction": "A heat-mapping model combines sensor readings and app complaints to estimate exposure between monitoring sites.",
+            "case_text": "A Mamelodi ward submitted eight complaints and a central Pretoria ward submitted eighty. Households in the central ward were much more likely to use the app.",
+            "scenario": "AI in this decision\nA heat-mapping model combines sensor readings and app complaints to estimate exposure between monitoring sites.\n\nA Mamelodi ward submitted eight complaints and a central Pretoria ward submitted eighty. Households in the central ward were much more likely to use the app.",
+            "prompt": "How would you test whether the ranking reflects actual heat exposure?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sample both wards at matched times with independent temperature loggers.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Independent readings test the exposure ranking without relying on residents’ reporting behaviour."
+              },
+              {
+                "id": "B",
+                "text": "Adjust complaint counts for each ward’s estimated household app participation rate.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Adjustment addresses participation but still assumes similar reporting behaviour among app users."
+              },
+              {
+                "id": "C",
+                "text": "Rank wards by unique app reporters per thousand registered residents.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Removing duplicate reports leaves unequal access to the app unresolved."
+              },
+              {
+                "id": "D",
+                "text": "Compare repeat complaints during the hottest afternoon recorded in both wards.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Frequent reports from the same users reveal little about unrepresented residents."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "Independent readings test the exposure ranking without relying on residents’ reporting behaviour.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "D2",
+            "sequence": 2,
+            "title": "Will 94% travel?",
+            "type": "multiple_choice",
+            "ai_introduction": "A forecasting model predicts next-day heat. Its developers report 94% accuracy after randomly setting aside sensor records.",
+            "case_text": "Rows from the same sensors and weeks appeared in training and testing. The model will serve new wards next summer.",
+            "scenario": "AI in this decision\nA forecasting model predicts next-day heat. Its developers report 94% accuracy after randomly setting aside sensor records.\n\nRows from the same sensors and weeks appeared in training and testing. The model will serve new wards next summer.",
+            "prompt": "Which evaluation best represents that assignment?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Hold out the final week of observations from each existing sensor.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "This tests a time change but leaves the model on familiar sites."
+              },
+              {
+                "id": "B",
+                "text": "Hold out entire wards while retaining observations from the same summer dates.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "New locations test geographic transfer but leave the future-season challenge open."
+              },
+              {
+                "id": "C",
+                "text": "Draw another random sample with equal numbers of observations from each ward.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Balancing wards does not remove overlap in sensor identity or time."
+              },
+              {
+                "id": "D",
+                "text": "Test on a later summer in wards excluded from model training.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "The test changes both place and time, matching the intended deployment."
+              }
+            ],
+            "correct_option_id": "D",
+            "maximum_points": 4,
+            "explanation": "The test changes both place and time, matching the intended deployment.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "Act",
+        "difficulty": 2,
+        "mission": "Choose an intervention under a local constraint.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "D3",
+            "sequence": 3,
+            "title": "Six loggers for two days",
+            "type": "multiple_choice",
+            "ai_introduction": "An AI tool estimates how a new sensor could improve a citywide heat map. It suggests six unmeasured sites.",
+            "case_text": "The immediate decision is whether a busy unmeasured taxi queue deserves shade ahead of a measured park. Queue traffic peaks after 15h00.",
+            "scenario": "AI in this decision\nAn AI tool estimates how a new sensor could improve a citywide heat map. It suggests six unmeasured sites.\n\nThe immediate decision is whether a busy unmeasured taxi queue deserves shade ahead of a measured park. Queue traffic peaks after 15h00.",
+            "prompt": "How should you use the six loggers?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Spread them across six unmeasured sites to improve citywide map coverage.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Citywide coverage does not directly compare the two candidate sites."
+              },
+              {
+                "id": "B",
+                "text": "Pair loggers at the queue and park during matched afternoon periods.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Simultaneous measurements when the queue is busy make the two sites comparable."
+              },
+              {
+                "id": "C",
+                "text": "Rotate them through all twelve candidate sites at fixed two-hour intervals.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Differences in time of day could be mistaken for differences between sites."
+              },
+              {
+                "id": "D",
+                "text": "Concentrate the loggers at the taxi queue during its busiest afternoon periods.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This improves queue evidence but lacks a concurrent park comparison."
+              }
+            ],
+            "correct_option_id": "B",
+            "maximum_points": 4,
+            "explanation": "Simultaneous measurements when the queue is busy make the two sites comparable.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "D4",
+            "sequence": 4,
+            "title": "A dot on somebody’s home",
+            "type": "multiple_choice",
+            "ai_introduction": "AI clusters resident reports to identify hotspots. Analysts can zoom from a cluster down to the individual points behind it.",
+            "case_text": "Some points identify homes. Municipal planners need street-level evidence internally, while residents need a public view of priority areas.",
+            "scenario": "AI in this decision\nAI clusters resident reports to identify hotspots. Analysts can zoom from a cluster down to the individual points behind it.\n\nSome points identify homes. Municipal planners need street-level evidence internally, while residents need a public view of priority areas.",
+            "prompt": "Which release meets both needs?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Publish points with names removed and delay publication by one week.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "A mapped home can identify its household even without a name."
+              },
+              {
+                "id": "B",
+                "text": "Publish ward averages and give planners the same aggregated public dataset.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Aggregation protects residents but removes the street detail required for planning."
+              },
+              {
+                "id": "C",
+                "text": "Publish grouped areas with minimum counts and restrict detailed records to planners.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "This limits public disclosure while preserving a controlled planning dataset."
+              },
+              {
+                "id": "D",
+                "text": "Round each report to its nearest street and remove its reporting time.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "A sparsely reported street may still expose an individual household."
+              }
+            ],
+            "correct_option_id": "C",
+            "maximum_points": 4,
+            "explanation": "This limits public disclosure while preserving a controlled planning dataset.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "Defend",
+        "difficulty": 3,
+        "mission": "Defend a professional recommendation.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "D5",
+            "sequence": 5,
+            "title": "Two shade sites by Friday",
+            "type": "multiple_choice",
+            "ai_introduction": "A ranking model combines estimated heat and foot traffic. It also indicates the strength of the local evidence.",
+            "case_text": "A has confirmed heat and heavy traffic. B has confirmed heat and low traffic. C has heavy traffic and preliminary evidence of heat. The second installation can wait one week.",
+            "scenario": "AI in this decision\nA ranking model combines estimated heat and foot traffic. It also indicates the strength of the local evidence.\n\nA has confirmed heat and heavy traffic. B has confirmed heat and low traffic. C has heavy traffic and preliminary evidence of heat. The second installation can wait one week.",
+            "prompt": "What allocation do you recommend?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Install at A and measure site C before allocating the second site.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "A has evidence on both criteria. A short measurement campaign could resolve the choice between B and C."
+              },
+              {
+                "id": "B",
+                "text": "Install at A and B because both already meet the temperature criterion.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Both sites have verified heat, but this decision overlooks the value of testing heavily used C."
+              },
+              {
+                "id": "C",
+                "text": "Install at A and C because both sites attract substantial pedestrian traffic.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "C’s heat exposure remains uncertain despite high pedestrian numbers."
+              },
+              {
+                "id": "D",
+                "text": "Install at A and reserve the second site for C pending public comment.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Comments provide local context but cannot verify C’s heat exposure."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "A has evidence on both criteria. A short measurement campaign could resolve the choice between B and C.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      }
+    ]
+  }
+}

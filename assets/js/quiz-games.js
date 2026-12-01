@@ -1,16 +1,17 @@
 /**
  * Richfield EDT900 Game Simulations
  * ---------------------------------------------------------------
- * The games page (game.html) renders the three Emerging &
- * Disruptive Technology 900 simulations from the JSON files in
- * assets/data:
+ * The games page (game.html) renders the five simulations from the
+ * JSON files in assets/data:
  *
- *   Simulation 0 - AI Detective (three-stage game)
- *   Simulation 1 - Gauteng Smart Supply Challenge
- *   Simulation 2 - Africa 2035 Boardroom Challenge
+ *   Simulation 1 (sim0) - 01_green-economy.json
+ *   Simulation 2 (sim1) - 02_digital-data.json
+ *   Simulation 3 (sim2) - 03_water-security.json
+ *   Simulation 4 (sim3) - 04_sustainable-resources.json
+ *   Simulation 5 (sim4) - 05_resilient-communities.json
  *
  * Every answer is scored again on the server (lib/game-catalog.mjs),
- * so the AfriCOIN saved against an account cannot be faked from the
+ * so the points saved against an account cannot be faked from the
  * browser console.
  */
 
@@ -118,16 +119,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const SIMULATIONS = [
         {
             id: "sim0",
-            label: "Simulation 0",
-            file:
-                "assets/data/" +
-                "EDT900_Simulation_0_AI_Detective.json",
+            label: "Simulation 1",
+            file: "assets/data/01_green-economy.json",
 
             groupField: "stages",
             groupKeyField: "stage_id",
             groupNameField: "stage_name",
             groupWord: "Stage",
-            icon: "bi-search",
+            icon: "bi-sun",
 
             buttonId: "openSim0Game",
             statusId: "sim0LoadStatus",
@@ -140,16 +139,14 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             id: "sim1",
-            label: "Simulation 1",
-            file:
-                "assets/data/" +
-                "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json",
+            label: "Simulation 2",
+            file: "assets/data/02_digital-data.json",
 
-            groupField: "levels_data",
-            groupKeyField: "level_id",
-            groupNameField: "level_name",
-            groupWord: "Level",
-            icon: "bi-truck",
+            groupField: "stages",
+            groupKeyField: "stage_id",
+            groupNameField: "stage_name",
+            groupWord: "Stage",
+            icon: "bi-thermometer-sun",
 
             buttonId: "openSim1Game",
             statusId: "sim1LoadStatus",
@@ -162,16 +159,14 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             id: "sim2",
-            label: "Simulation 2",
-            file:
-                "assets/data/" +
-                "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json",
+            label: "Simulation 3",
+            file: "assets/data/03_water-security.json",
 
             groupField: "stages",
             groupKeyField: "stage_id",
             groupNameField: "stage_name",
             groupWord: "Stage",
-            icon: "bi-globe-africa",
+            icon: "bi-droplet",
 
             buttonId: "openSim2Game",
             statusId: "sim2LoadStatus",
@@ -180,21 +175,18 @@ document.addEventListener("DOMContentLoaded", () => {
             questionsId: "sim2CardQuestions",
             scoreId: "sim2CardScore",
 
-            nextId: null
+            nextId: "sim3"
         },
         {
             id: "sim3",
-            label: "Simulation 0 (Make-up)",
-            file:
-                "assets/data/" +
-                "EDT900_Simulation_0_Makeup_AI_Detective_" +
-                "Second_Shift.json",
+            label: "Simulation 4",
+            file: "assets/data/04_sustainable-resources.json",
 
             groupField: "stages",
             groupKeyField: "stage_id",
             groupNameField: "stage_name",
             groupWord: "Stage",
-            icon: "bi-search",
+            icon: "bi-tree",
 
             buttonId: "openSim3Game",
             statusId: "sim3LoadStatus",
@@ -207,17 +199,14 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             id: "sim4",
-            label: "Simulation 1 (Make-up)",
-            file:
-                "assets/data/" +
-                "EDT900_Major_Simulation_1_Makeup_Gauteng_" +
-                "Water_Resilience_Challenge.json",
+            label: "Simulation 5",
+            file: "assets/data/05_resilient-communities.json",
 
-            groupField: "levels",
-            groupKeyField: "level_id",
-            groupNameField: "level_name",
-            groupWord: "Level",
-            icon: "bi-droplet",
+            groupField: "stages",
+            groupKeyField: "stage_id",
+            groupNameField: "stage_name",
+            groupWord: "Stage",
+            icon: "bi-megaphone",
 
             buttonId: "openSim4Game",
             statusId: "sim4LoadStatus",
@@ -311,6 +300,119 @@ document.addEventListener("DOMContentLoaded", () => {
                 "The file was found, but it does not contain valid JSON."
             );
         }
+    }
+
+    /**
+     * Converts the { simulation: {...} } file format into the
+     * stages -> problems_list shape the renderer understands.
+     * Keep in step with adaptSimulationFile in lib/game-catalog.mjs.
+     */
+    function adaptSimulationFile(raw) {
+        const sim = raw && typeof raw === "object" && raw.simulation;
+
+        if (!sim || typeof sim !== "object" || !Array.isArray(sim.stages)) {
+            return raw;
+        }
+
+        const where = sim.case_location || {};
+        const location = [where.locality, where.province, where.country]
+            .map(part => cleanText(part))
+            .filter(Boolean)
+            .join(", ");
+
+        const perQuestion =
+            toNumber(sim.scoring?.points_per_question_max);
+
+        return {
+            simulation_id: sim.id,
+            title: sim.title,
+            subtitle: sim.subtitle,
+            module: sim.workshop || sim.organisation,
+            game_currency: sim.currency,
+
+            game_rules: {
+                objective: Array.isArray(sim.instructions)
+                    ? sim.instructions.join(" ")
+                    : sim.subtitle,
+                progression: sim.stages.map(stage => stage.mission || "")
+            },
+
+            end_game: {
+                final_debrief: {
+                    question:
+                        sim.facilitator?.debrief_questions?.[0] || ""
+                }
+            },
+
+            stages: sim.stages.map((stage, index) => ({
+                stage_id: stage.id || "stage-" + (index + 1),
+                stage_name: stage.title,
+                difficulty: stage.difficulty
+                    ? "Difficulty " + stage.difficulty
+                    : "",
+                africoin_per_problem: perQuestion,
+
+                problems_list: (stage.questions || []).map(question => {
+                    const options = Array.isArray(question.options)
+                        ? question.options
+                        : [];
+
+                    const best =
+                        options.find(option => option.is_correct) ||
+                        options.find(
+                            option =>
+                                option.id === question.correct_option_id
+                        );
+
+                    const feedback = {
+                        correct:
+                            question.explanation || best?.feedback || ""
+                    };
+
+                    const optionPoints = {};
+
+                    options.forEach(option => {
+                        const key = cleanText(option.id).toUpperCase();
+                        feedback[key] = option.feedback || "";
+                        optionPoints[key] = toNumber(option.points);
+                    });
+
+                    return {
+                        problem_id: question.id,
+                        title: question.title,
+                        location,
+                        character: sim.visitor_role,
+                        ai_introduction: question.ai_introduction,
+                        case_text: question.case_text,
+                        scenario: question.scenario,
+                        question: question.prompt,
+                        options: options.map(option => ({
+                            id: option.id,
+                            text: option.text
+                        })),
+                        option_points: optionPoints,
+                        correct_answer:
+                            question.correct_option_id || best?.id,
+                        reward_africoin:
+                            question.maximum_points ?? perQuestion,
+                        feedback,
+                        reflection_prompt: question.reflection_prompt
+                    };
+                })
+            }))
+        };
+    }
+
+    /** Points the selected option earns (partial credit when listed). */
+    function pointsFor(question, key) {
+        if (question.optionPoints) {
+            return Math.min(
+                question.points,
+                Math.max(0, toNumber(question.optionPoints[key]))
+            );
+        }
+
+        return key === question.answer ? question.points : 0;
     }
 
     /** Options may come as {"A": "text"} or [{id, text}]. */
@@ -437,11 +539,27 @@ document.addEventListener("DOMContentLoaded", () => {
             location: cleanText(problem.location),
             character: characterText(problem.character),
             scenario: cleanText(problem.scenario),
+            aiIntroduction: cleanText(problem.ai_introduction),
+            caseText: cleanText(problem.case_text),
+            reflectionPrompt: cleanText(problem.reflection_prompt),
             question: cleanText(problem.question),
             options: optionsFrom(problem.options),
 
             answer: cleanText(problem.correct_answer)
                 .toUpperCase(),
+
+            optionPoints:
+                problem.option_points &&
+                typeof problem.option_points === "object"
+                    ? Object.fromEntries(
+                        Object.entries(problem.option_points).map(
+                            ([key, value]) => [
+                                String(key).toUpperCase(),
+                                toNumber(value)
+                            ]
+                        )
+                    )
+                    : null,
 
             points: toNumber(
                 problem.reward_africoin ??
@@ -529,7 +647,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return group;
     }
 
-    function normaliseGame(config, source) {
+    function normaliseGame(config, rawSource) {
+        const source = adaptSimulationFile(rawSource);
+
         const rawGroups = Array.isArray(source[config.groupField])
             ? source[config.groupField]
             : [];
@@ -614,6 +734,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 index: 0,
                 score: 0,
                 correct: 0,
+                partial: 0,
                 submitted: false,
                 groups: {}
             },
@@ -623,6 +744,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     index: 0,
                     score: 0,
                     correct: 0,
+                    partial: 0,
                     submitted: false,
 
                     groups: Object.fromEntries(
@@ -772,6 +894,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         ${howItWorks}
 
+                        ${game.questions.some(q => q.optionPoints)
+                            ? `<li>
+                                The best answer earns full points; a
+                                partly right answer still earns some.
+                            </li>`
+                            : ""}
+
                         <li>
                             Every answer gives immediate, detailed
                             feedback, so you learn while you play.
@@ -786,7 +915,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="game-result-section">
                     <h3>
-                        Badges to unlock
+                        ${game.groups.some(group => group.badge)
+                            ? "Badges to unlock"
+                            : "Your mission, stage by stage"}
                     </h3>
 
                     <div class="row g-4">
@@ -994,15 +1125,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 ${details}
 
-                <div class="game-scenario-box">
-                    <span>
-                        Scenario
-                    </span>
-
-                    <p>
-                        ${escapeHtml(question.scenario)}
-                    </p>
-                </div>
+                ${
+                    question.aiIntroduction || question.caseText
+                        ? (question.aiIntroduction
+                            ? `<div class="game-scenario-box">
+                                <span>AI in this decision</span>
+                                <p>${escapeHtml(question.aiIntroduction)}</p>
+                            </div>`
+                            : "") +
+                          (question.caseText
+                            ? `<div class="game-scenario-box">
+                                <span>The case</span>
+                                <p>${escapeHtml(question.caseText)}</p>
+                            </div>`
+                            : "")
+                        : `<div class="game-scenario-box">
+                            <span>Scenario</span>
+                            <p>${escapeHtml(question.scenario)}</p>
+                        </div>`
+                }
 
                 <fieldset>
                     <legend>
@@ -1153,6 +1294,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const game = player.game;
         const feedback = question.feedback || {};
         const correct = selectedKey === question.answer;
+        const partial = !correct && awarded > 0;
 
         const answerOption = question.options.find(
             option => option.key === question.answer
@@ -1175,7 +1317,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${
                             correct
                                 ? "Why this is the best answer"
-                                : "Why that answer is not the best"
+                                : partial
+                                    ? "Partly right, but not the best"
+                                    : "Why that answer is not the best"
                         }
                     </h3>
 
@@ -1247,6 +1391,20 @@ document.addEventListener("DOMContentLoaded", () => {
             `);
         }
 
+        if (question.reflectionPrompt) {
+            blocks.push(`
+                <div class="game-feedback-block teaching">
+                    <h3>
+                        Reflect
+                    </h3>
+
+                    <p>
+                        ${escapeHtml(question.reflectionPrompt)}
+                    </p>
+                </div>
+            `);
+        }
+
         const extras = [
             question.sdg
                 ? "<li><strong>SDG link:</strong> " +
@@ -1295,7 +1453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         panel.innerHTML = `
             <div class="game-feedback-status ${
-                correct ? "correct" : "incorrect"
+                correct || partial ? "correct" : "incorrect"
             }">
                 ${
                     correct
@@ -1303,8 +1461,13 @@ document.addEventListener("DOMContentLoaded", () => {
                           awarded +
                           " " +
                           escapeHtml(game.currency)
-                        : "Not this time · 0 " +
-                          escapeHtml(game.currency)
+                        : partial
+                            ? "Partly right · +" +
+                              awarded +
+                              " " +
+                              escapeHtml(game.currency)
+                            : "Not this time · 0 " +
+                              escapeHtml(game.currency)
                 }
                 ${
                     selectedOption && !correct
@@ -1347,18 +1510,24 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedKey = selected.value;
         const correct = selectedKey === question.answer;
 
-        let awarded = correct ? question.points : 0;
+        let awarded = pointsFor(question, selectedKey);
+        const partial = !correct && awarded > 0;
 
         player.state.score += awarded;
 
         if (correct) {
             player.state.correct += 1;
+        } else if (partial) {
+            player.state.partial += 1;
         }
 
         const group = player.state.groups[question.group.key];
 
         if (group && correct) {
             group.correct += 1;
+        }
+
+        if (group) {
             group.score += awarded;
         }
 
@@ -1366,8 +1535,9 @@ document.addEventListener("DOMContentLoaded", () => {
         renderFeedback(player, question, selectedKey, awarded);
 
         showToast(
-            correct
-                ? "Correct · +" +
+            correct || partial
+                ? (correct ? "Correct" : "Partly right") +
+                  " · +" +
                   awarded +
                   " " +
                   player.game.currency
@@ -1377,7 +1547,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? question.title
                 : "Read the detailed feedback, then continue.",
 
-            correct ? "correct" : "incorrect"
+            correct || partial ? "correct" : "incorrect"
         );
 
         const saved = await saveAnswer(
@@ -1559,8 +1729,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const incorrect = Math.max(
             0,
-            game.questionCount - state.correct
+            game.questionCount - state.correct - (state.partial || 0)
         );
+
+        const hasBadges = game.groups.some(group => group.badge);
 
         const band = scoreBand(game, state.score);
 
@@ -1656,11 +1828,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <article>
                         <strong>
-                            ${badgesUnlocked}/${game.groups.length}
+                            ${hasBadges
+                                ? badgesUnlocked + "/" + game.groups.length
+                                : state.partial || 0}
                         </strong>
 
                         <span>
-                            Badges unlocked
+                            ${hasBadges ? "Badges unlocked" : "Partly right"}
                         </span>
                     </article>
                 </div>

@@ -226,7 +226,7 @@ const health = await invoke("GET", "/api/health");
 check(
     "GET /api/health answers through the Vercel function",
     health.status === 200 &&
-    JSON.parse(health.text).maximumTotal === 660,
+    JSON.parse(health.text).maximumTotal === 100,
     health.text.slice(0, 120)
 );
 
@@ -266,28 +266,28 @@ const gameOne = JSON.parse(
     fs.readFileSync(
         path.join(
             root,
-            "assets/data/EDT900_Simulation_0_AI_Detective.json"
+            "assets/data/01_green-economy.json"
         ),
         "utf8"
     )
 );
 
-const puzzle = gameOne.stages[0].problems_list[0];
+const puzzle = gameOne.simulation.stages[0].questions[0];
 
 const answer = await invoke("POST", "/api/answers", {
     cookie: player.get(),
 
     body: {
         gameId: "sim0",
-        questionId: puzzle.problem_id,
-        answer: puzzle.correct_answer
+        questionId: puzzle.id,
+        answer: puzzle.correct_option_id
     }
 });
 
 check(
-    "A correct Simulation 0 answer is scored on the server",
+    "A best Simulation 1 answer is scored on the server",
     answer.status === 200 &&
-    JSON.parse(answer.text).awarded === 10,
+    JSON.parse(answer.text).awarded === 4,
     answer.text.slice(0, 120)
 );
 
@@ -318,7 +318,7 @@ check(
     "The admin sees every registered player with their points",
     users.status === 200 &&
     usersBody.users.length === 1 &&
-    usersBody.users[0].points.total === 10,
+    usersBody.users[0].points.total === 4,
     users.text.slice(0, 160)
 );
 
@@ -346,7 +346,7 @@ const stored = JSON.parse(store.get("user:u1"));
 
 check(
     "The stored player keeps the per-problem AfriCOIN",
-    stored.games.sim0.questions[puzzle.problem_id].best === 10
+    stored.games.sim0.questions[puzzle.id].best === 4
 );
 
 const blocked = await invoke("GET", "/api/me");
@@ -412,7 +412,7 @@ check(
 
 const simData = await invoke(
     "GET",
-    "/assets/data/EDT900_Simulation_0_AI_Detective.json"
+    "/assets/data/01_green-economy.json"
 );
 
 let simDataOk = false;
@@ -509,9 +509,11 @@ const REQUIRED_PUBLISHED = [
     "assets/js/api-client.js",
     "assets/js/local-db.js",
     "assets/js/admin.js",
-    "assets/data/EDT900_Simulation_0_AI_Detective.json",
-    "assets/data/EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json",
-    "assets/data/EDT900_Major_Simulation_2_Africa_2035_Boardroom.json"
+    "assets/data/01_green-economy.json",
+    "assets/data/02_digital-data.json",
+    "assets/data/03_water-security.json",
+    "assets/data/04_sustainable-resources.json",
+    "assets/data/05_resilient-communities.json"
 ];
 
 const vercelConfig = JSON.parse(
@@ -602,15 +604,11 @@ function readSim(name) {
 
 const bundleOnlyApi = createApi({
     catalog: buildCatalog({
-        sim0: readSim("EDT900_Simulation_0_AI_Detective.json"),
-
-        sim1: readSim(
-            "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json"
-        ),
-
-        sim2: readSim(
-            "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json"
-        )
+        sim0: readSim("01_green-economy.json"),
+        sim1: readSim("02_digital-data.json"),
+        sim2: readSim("03_water-security.json"),
+        sim3: readSim("04_sustainable-resources.json"),
+        sim4: readSim("05_resilient-communities.json")
     }),
 
     kv: {

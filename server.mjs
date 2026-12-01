@@ -92,25 +92,11 @@ function readGameFile(name) {
 }
 
 const catalog = buildCatalog({
-    sim0: readGameFile(
-        "EDT900_Simulation_0_AI_Detective.json"
-    ),
-
-    sim1: readGameFile(
-        "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json"
-    ),
-
-    sim2: readGameFile(
-        "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json"
-    ),
-
-    sim3: readGameFile(
-        "EDT900_Simulation_0_Makeup_AI_Detective_Second_Shift.json"
-    ),
-
-    sim4: readGameFile(
-        "EDT900_Major_Simulation_1_Makeup_Gauteng_Water_Resilience_Challenge.json"
-    )
+    sim0: readGameFile("01_green-economy.json"),
+    sim1: readGameFile("02_digital-data.json"),
+    sim2: readGameFile("03_water-security.json"),
+    sim3: readGameFile("04_sustainable-resources.json"),
+    sim4: readGameFile("05_resilient-communities.json")
 });
 
 const seedAdmins = initialAdmins({
@@ -547,12 +533,10 @@ server.listen(PORT, HOST, () => {
     console.log(
         "  AfriCOIN available: " +
         catalog.maximumTotal +
-        " (Simulation 0: " +
-        catalog.games.sim0.maximum +
-        ", Simulation 1: " +
-        catalog.games.sim1.maximum +
-        ", Simulation 2: " +
-        catalog.games.sim2.maximum +
+        " (" +
+        Object.values(catalog.games)
+            .map(game => game.title + ": " + game.maximum)
+            .join(", ") +
         ")"
     );
     console.log("");

@@ -188,7 +188,7 @@ try {
 
 check(
     "GET /api/health answers",
-    health.status === 200 && report?.maximumTotal === 660,
+    health.status === 200 && report?.maximumTotal === 100,
     health.status + " " + String(report?.maximumTotal)
 );
 

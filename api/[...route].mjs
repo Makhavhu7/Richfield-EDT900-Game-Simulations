@@ -16,9 +16,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import sim0 from "../assets/data/EDT900_Simulation_0_AI_Detective.json";
-import sim1 from "../assets/data/EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json";
-import sim2 from "../assets/data/EDT900_Major_Simulation_2_Africa_2035_Boardroom.json";
+import sim0 from "../assets/data/01_green-economy.json";
+import sim1 from "../assets/data/02_digital-data.json";
+import sim2 from "../assets/data/03_water-security.json";
+import sim3 from "../assets/data/04_sustainable-resources.json";
+import sim4 from "../assets/data/05_resilient-communities.json";
 
 import { ADMIN_LOGINS } from "../lib/admin-seed.mjs";
 import { createApi } from "../lib/api-core.mjs";
@@ -26,7 +28,7 @@ import { buildCatalog } from "../lib/game-catalog.mjs";
 import { createRestStore } from "../lib/kv-rest.mjs";
 import { PUBLISHED_FILES } from "../lib/published-bundle.mjs";
 
-const catalog = buildCatalog({ sim0, sim1, sim2 });
+const catalog = buildCatalog({ sim0, sim1, sim2, sim3, sim4 });
 
 /**
  * The deployment keeps the repository layout, so the pages and assets

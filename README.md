@@ -1,36 +1,51 @@
 # Richfield EDT900 Game Simulations
 
-Emerging & Disruptive Technology 900 (EDT900) game simulation platform: three
-boardroom-style simulations with student accounts, server-scored AfriCOIN and a
+Emerging & Disruptive Technology 900 (EDT900) game simulation platform: five
+evidence-and-decision simulations with student accounts, server-scored AfriCOIN and a
 lecturer score monitor. Styled in the Richfield poster look (cream dotted
 canvas, gold and charcoal, Montserrat).
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | Module landing poster: the three simulations, how they run and the "Play the simulations" panel |
-| `game.html` | The three simulations, one account for all of them |
+| `index.html` | Module landing poster: the five simulations, how they run and the "Play the simulations" panel |
+| `game.html` | The five simulations, one account for all of them |
 | `login.html` | Student sign in |
 | `register.html` | Student registration |
 | `admin.html` | Score monitor: every student, their AfriCOIN and each problem they answered |
 
-## The three simulations
+## The five simulations
 
-| Simulation | Content file in `assets/data/` | Structure | Maximum |
+| Slot | Simulation | Content file in `assets/data/` | Case location |
 | --- | --- | --- | --- |
-| Simulation 0 - AI Detective | `EDT900_Simulation_0_AI_Detective.json` | 3 stages x 5 problems | 300 AfriCOIN |
-| Simulation 1 - Gauteng Smart Supply Challenge | `EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json` | 3 levels x 3 problems | 180 AfriCOIN |
-| Simulation 2 - Africa 2035 Boardroom Challenge | `EDT900_Major_Simulation_2_Africa_2035_Boardroom.json` | 3 levels x 3 problems | 180 AfriCOIN |
+| `sim0` | Simulation 1 - Green Economy | `01_green-economy.json` | eMalahleni, Mpumalanga |
+| `sim1` | Simulation 2 - Digital & Data | `02_digital-data.json` | City of Tshwane, Gauteng |
+| `sim2` | Simulation 3 - Water Security | `03_water-security.json` | Gqeberha, Eastern Cape |
+| `sim3` | Simulation 4 - Sustainable Resources | `04_sustainable-resources.json` | Kuruman, Northern Cape |
+| `sim4` | Simulation 5 - Resilient Communities | `05_resilient-communities.json` | eThekwini, KwaZulu-Natal |
 
-**660 AfriCOIN** are available per student. The scoring follows the published
-content exactly:
+Each simulation has 3 stages (Investigate, Act, Defend) and 5 questions worth up to
+4 AfriCOIN each, so **20 AfriCOIN per simulation and 100 AfriCOIN** per student.
 
-- Simulation 0: Stage 1 = 10, Stage 2 = 20, Stage 3 = 30 AfriCOIN per correct problem
-- Simulations 1 and 2: Level 1 = 10, Level 2 = 20, Level 3 = 30 AfriCOIN per correct problem
-- Stage and level badges unlock on the rule written in each file (4 of 5 problems
-  for Simulation 0, 2 of 3 problems for the two major simulations)
-- Every problem ends with detailed feedback: why the answer is best, the teaching
-  point, the plot twist (where the file has one), the SDG link, the ethics flash
-  and the fun line
+- Every option carries its own points in the file (`options[].points`): the best
+  answer earns 4, a partly right answer earns 2 and the rest earn 0
+- Each question shows the AI introduction and the case separately, then the
+  prompt; feedback explains the chosen option, the best answer and a reflection
+  prompt
+- The final debrief uses the file's `facilitator.debrief_questions`
+
+The files keep their published `{ "simulation": { ... } }` shape. The engine
+converts them on load (`adaptSimulationFile` in `lib/game-catalog.mjs`, mirrored in
+`assets/js/quiz-games.js`). The older `stages`/`levels_data` shapes still load.
+
+Answers saved against content that has since been replaced stay in storage but
+no longer count towards a student's score.
+
+To replace one simulation later:
+
+```bash
+node scripts/swap-simulation.mjs path/to/new-file.json sim2 --check   # validate only
+node scripts/swap-simulation.mjs path/to/new-file.json sim2           # install + rebuild bundle
+```
 
 The JSON files are the single source of truth: the browser renders each
 simulation from them and the server re-scores every answer from them, so the
@@ -189,7 +204,7 @@ npm run test:http       # boots server.mjs, tests pages, accounts and the JSON f
 npm run test:local      # tests the browser database used without the server
 npm run test:fallback   # tests the switch to that database when the API store is unusable
 npm run test:vercel     # bundles the Vercel function and drives it against a mock store
-npm run test:ui         # plays all three simulations through a DOM stand-in without a browser
+npm run test:ui         # plays all five simulations through a DOM stand-in without a browser
 npm run test:live       # checks a deployed site: every page, stylesheet, script and file it uses
 ```
 

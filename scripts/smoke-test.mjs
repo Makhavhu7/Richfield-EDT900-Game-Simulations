@@ -29,17 +29,11 @@ function readGameFile(name) {
 }
 
 const catalog = buildCatalog({
-    sim0: readGameFile(
-        "EDT900_Simulation_0_AI_Detective.json"
-    ),
-
-    sim1: readGameFile(
-        "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json"
-    ),
-
-    sim2: readGameFile(
-        "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json"
-    )
+    sim0: readGameFile("01_green-economy.json"),
+    sim1: readGameFile("02_digital-data.json"),
+    sim2: readGameFile("03_water-security.json"),
+    sim3: readGameFile("04_sustainable-resources.json"),
+    sim4: readGameFile("05_resilient-communities.json")
 });
 
 function memoryStore() {
@@ -140,41 +134,23 @@ console.log(
 
 console.log("Catalogue");
 
-check(
-    "Simulation 0 has 15 problems worth 300 AfriCOIN",
-    catalog.games.sim0.questionCount === 15 &&
-    catalog.games.sim0.maximum === 300,
-    JSON.stringify({
-        problems: catalog.games.sim0.questionCount,
-        maximum: catalog.games.sim0.maximum
-    })
-);
+["sim0", "sim1", "sim2", "sim3", "sim4"].forEach((gameId, index) => {
+    check(
+        "Simulation " + (index + 1) + " (" +
+            catalog.games[gameId].title +
+            ") has 5 problems worth 20 AfriCOIN",
+        catalog.games[gameId].questionCount === 5 &&
+        catalog.games[gameId].maximum === 20,
+        JSON.stringify({
+            problems: catalog.games[gameId].questionCount,
+            maximum: catalog.games[gameId].maximum
+        })
+    );
+});
 
 check(
-    "Simulation 1 has 9 problems worth 180 AfriCOIN",
-    catalog.games.sim1.questionCount === 9 &&
-    catalog.games.sim1.maximum === 180,
-
-    JSON.stringify({
-        problems: catalog.games.sim1.questionCount,
-        maximum: catalog.games.sim1.maximum
-    })
-);
-
-check(
-    "Simulation 2 has 9 problems worth 180 AfriCOIN",
-    catalog.games.sim2.questionCount === 9 &&
-    catalog.games.sim2.maximum === 180,
-
-    JSON.stringify({
-        problems: catalog.games.sim2.questionCount,
-        maximum: catalog.games.sim2.maximum
-    })
-);
-
-check(
-    "Total maximum is 660 AfriCOIN",
-    catalog.maximumTotal === 660,
+    "Total maximum is 100 AfriCOIN",
+    catalog.maximumTotal === 100,
     String(catalog.maximumTotal)
 );
 
@@ -183,10 +159,10 @@ check(
 const health = await call("GET", "/api/health");
 
 check(
-    "GET /api/health answers with the three simulations",
+    "GET /api/health answers with the five simulations",
     health.status === 200 &&
     health.body.ok === true &&
-    health.body.games.length === 3
+    health.body.games.length === 5
 );
 
 /* ------------------------------ accounts ------------------------------- */
@@ -272,17 +248,17 @@ check(
 const me = await call("GET", "/api/me", { cookie });
 
 check(
-    "GET /api/me returns the account with 0 of 660 AfriCOIN",
+    "GET /api/me returns the account with 0 of 100 AfriCOIN",
     me.status === 200 &&
     me.body.user.points.total === 0 &&
-    me.body.user.points.maximum === 660,
+    me.body.user.points.maximum === 100,
     JSON.stringify(me.body)
 );
 
 const anonymousAnswers = await call("POST", "/api/answers", {
     body: {
         gameId: "sim0",
-        questionId: "S1P1",
+        questionId: "G1",
         answer: "C"
     }
 });
@@ -296,30 +272,32 @@ check(
 
 console.log("\nScoring");
 
-const firstQuestion = questionFrom("sim0", "S1P1");
+const firstQuestion = questionFrom("sim0", "G1");
 const rightAnswer = firstQuestion.answer;
 
-const wrongAnswer =
-    rightAnswer === "A"
-        ? "B"
-        : "A";
+// An option worth 0 points (each question also has a 2-point partial).
+const wrongAnswer = Object.keys(firstQuestion.optionPoints)
+    .find(key => firstQuestion.optionPoints[key] === 0);
+
+const partialAnswer = Object.keys(firstQuestion.optionPoints)
+    .find(key => firstQuestion.optionPoints[key] === 2);
 
 const firstAnswer = await call("POST", "/api/answers", {
     cookie,
 
     body: {
         gameId: "sim0",
-        questionId: "S1P1",
+        questionId: "G1",
         answer: rightAnswer
     }
 });
 
 check(
-    "A correct Simulation 0 answer scores 10 AfriCOIN",
+    "A best Simulation 1 answer scores 4 AfriCOIN",
     firstAnswer.status === 200 &&
-    firstAnswer.body.awarded === 10 &&
+    firstAnswer.body.awarded === 4 &&
     firstAnswer.body.correct === true &&
-    firstAnswer.body.user.points.games.sim0.points === 10,
+    firstAnswer.body.user.points.games.sim0.points === 4,
     JSON.stringify(firstAnswer.body.record)
 );
 
@@ -328,64 +306,74 @@ const replay = await call("POST", "/api/answers", {
 
     body: {
         gameId: "sim0",
-        questionId: "S1P1",
+        questionId: "G1",
         answer: wrongAnswer
     }
 });
 
 check(
-    "A wrong retry scores 0 but keeps the best 10 AfriCOIN",
+    "A wrong retry scores 0 but keeps the best 4 AfriCOIN",
     replay.body.awarded === 0 &&
-    replay.body.record.points === 10 &&
+    replay.body.record.points === 4 &&
     replay.body.record.plays === 2 &&
-    replay.body.user.points.games.sim0.points === 10,
+    replay.body.user.points.games.sim0.points === 4,
     JSON.stringify(replay.body.record)
 );
 
-const supply = await call("POST", "/api/answers", {
+check(
+    "Green Economy G1 has a 2-point partial-credit option",
+    Boolean(partialAnswer)
+);
+
+const partialQuestion = questionFrom("sim1", "D1");
+const partialKey = Object.keys(partialQuestion.optionPoints)
+    .find(key => partialQuestion.optionPoints[key] === 2);
+
+const partial = await call("POST", "/api/answers", {
     cookie,
 
     body: {
         gameId: "sim1",
-        questionId: "L2P1",
-        answer: questionFrom("sim1", "L2P1").answer
+        questionId: "D1",
+        answer: partialKey
     }
 });
 
 check(
-    "A correct Simulation 1 answer scores 20 AfriCOIN",
-    supply.status === 200 &&
-    supply.body.awarded === 20 &&
-    supply.body.user.points.games.sim1.points === 20,
-    JSON.stringify(supply.body.record)
+    "A partly right Simulation 2 answer scores 2 AfriCOIN",
+    partial.status === 200 &&
+    partial.body.awarded === 2 &&
+    partial.body.correct === false &&
+    partial.body.user.points.games.sim1.points === 2,
+    JSON.stringify(partial.body.record)
 );
 
-const boardroom = await call("POST", "/api/answers", {
+const last = await call("POST", "/api/answers", {
     cookie,
 
     body: {
-        gameId: "sim2",
-        questionId: "L3P1",
-        answer: questionFrom("sim2", "L3P1").answer
+        gameId: "sim4",
+        questionId: "R5",
+        answer: questionFrom("sim4", "R5").answer
     }
 });
 
 check(
-    "A correct Simulation 2 advanced answer scores 30 AfriCOIN",
-    boardroom.status === 200 &&
-    boardroom.body.awarded === 30 &&
-    boardroom.body.user.points.games.sim2.points === 30,
-    JSON.stringify(boardroom.body.record)
+    "A best Simulation 5 answer scores 4 AfriCOIN",
+    last.status === 200 &&
+    last.body.awarded === 4 &&
+    last.body.user.points.games.sim4.points === 4,
+    JSON.stringify(last.body.record)
 );
 
 const stillBest = await call("GET", "/api/me", { cookie });
 
 check(
-    "The account keeps the best AfriCOIN per problem (10 + 20 + 30)",
-    stillBest.body.user.points.total === 60 &&
-    stillBest.body.user.points.games.sim0.points === 10 &&
-    stillBest.body.user.points.games.sim1.points === 20 &&
-    stillBest.body.user.points.games.sim2.points === 30,
+    "The account keeps the best AfriCOIN per problem (4 + 2 + 4)",
+    stillBest.body.user.points.total === 10 &&
+    stillBest.body.user.points.games.sim0.points === 4 &&
+    stillBest.body.user.points.games.sim1.points === 2 &&
+    stillBest.body.user.points.games.sim4.points === 4,
     JSON.stringify(stillBest.body.user.points.games)
 );
 
@@ -453,7 +441,7 @@ check(
     users.status === 200 &&
     users.body.users.length === 1 &&
     users.body.users[0].email === "Thandi@Richfield.ac.za" &&
-    users.body.users[0].points.total === 60 &&
+    users.body.users[0].points.total === 10 &&
     users.body.summary.users === 1,
     JSON.stringify(users.body.summary)
 );
@@ -468,7 +456,7 @@ check(
     "The admin can open one student and see every problem",
     detail.status === 200 &&
     detail.body.questions.length === 3 &&
-    detail.body.questions[0].maximum === 10,
+    detail.body.questions[0].maximum === 4,
     JSON.stringify(
         detail.body.questions.map(row => ({
             game: row.gameId,

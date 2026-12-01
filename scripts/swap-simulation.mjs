@@ -2,7 +2,7 @@
   Richfield EDT900 Game Simulations
   Plug-and-play simulation swap.
 
-    node scripts/swap-simulation.mjs <new-file.json> [sim0|sim1|sim2] [--push]
+    node scripts/swap-simulation.mjs <new-file.json> [sim0|sim1|sim2|sim3|sim4] [--push]
     node scripts/swap-simulation.mjs <file.json> --check
 
   Validates the new file, installs it under the name the site already
@@ -15,33 +15,47 @@ import { execFileSync } from "node:child_process";
 
 const SLOTS = {
     sim0: {
-        file: "assets/data/EDT900_Simulation_0_AI_Detective.json",
+        file: "assets/data/01_green-economy.json",
         group: "stages",
-        hint: /detective|simulation_0|sim_0/i
+        hint: /green[-_ ]?economy|solar|^01_/i
     },
     sim1: {
-        file:
-            "assets/data/" +
-            "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json",
-        group: "levels_data",
-        hint: /supply|gauteng|simulation_1|sim_1/i
+        file: "assets/data/02_digital-data.json",
+        group: "stages",
+        hint: /digital|data|heat[-_ ]?map|^02_/i
     },
     sim2: {
-        file:
-            "assets/data/" +
-            "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json",
+        file: "assets/data/03_water-security.json",
         group: "stages",
-        hint: /boardroom|africa[-_ ]?2035|simulation_2|sim_2/i
+        hint: /water|^03_/i
+    },
+    sim3: {
+        file: "assets/data/04_sustainable-resources.json",
+        group: "stages",
+        hint: /sustainable|resources|rehabilitation|^04_/i
+    },
+    sim4: {
+        file: "assets/data/05_resilient-communities.json",
+        group: "stages",
+        hint: /resilient|communit|flood|^05_/i
     }
 };
 
 const ANSWER_KEYS = [
+    "correct_option_id",
     "correct_answer",
     "correctAnswer",
     "answer",
     "answer_key",
     "correct"
 ];
+
+/** Current files wrap everything in { simulation: {...} }. */
+function unwrap(data) {
+    return data && typeof data.simulation === "object"
+        ? data.simulation
+        : data;
+}
 
 function groupsOf(data) {
     for (const key of [
@@ -73,12 +87,14 @@ function problemsOf(group) {
     return [];
 }
 
-function summarise(data) {
+function summarise(raw) {
+    const data = unwrap(raw);
     const { key, groups } = groupsOf(data);
     const problems = groups.flatMap(problemsOf);
 
     const points = problems.reduce((total, problem) => {
         const value = Number(
+            problem.maximum_points ??
             problem.points ??
             problem.reward_africoin ??
             problem.africoin ??
@@ -110,7 +126,7 @@ const flagCheck = args.includes("--check");
 if (!source) {
     console.error(
         "\nUsage: node scripts/swap-simulation.mjs " +
-        "<new-file.json> [sim0|sim1|sim2] [--push] [--check]\n"
+        "<new-file.json> [sim0|sim1|sim2|sim3|sim4] [--push] [--check]\n"
     );
 
     process.exit(1);
@@ -139,11 +155,11 @@ const wanted = args.find(argument => SLOTS[argument]);
 
 const detected = Object.keys(SLOTS).find(gameId =>
     SLOTS[gameId].hint.test(
-        String(incoming.simulation_id || "") +
+        String(unwrap(incoming).simulation_id || unwrap(incoming).id || "") +
         " " +
-        String(incoming.title || "") +
+        String(unwrap(incoming).title || "") +
         " " +
-        source
+        source.split(/[\/]/).pop()
     )
 );
 
@@ -152,7 +168,7 @@ const slot = wanted || detected;
 if (!slot) {
     console.error(
         "\nCould not tell which simulation this replaces. " +
-        "Pass sim0, sim1 or sim2.\n"
+        "Pass sim0, sim1, sim2, sim3 or sim4.\n"
     );
 
     process.exit(1);
@@ -201,7 +217,7 @@ console.log(
 if (!fresh.problems || !fresh.groups) {
     console.error(
         "\nSTOP: no problems found. Expected " +
-        "levels_data/stages with problems.\n"
+        "simulation.stages[].questions (or legacy levels_data/stages).\n"
     );
 
     process.exit(1);

@@ -1,0 +1,320 @@
+{
+  "simulation": {
+    "id": "sacnasp-sustainable-resources-2026",
+    "slug": "sustainable-resources",
+    "title": "Sustainable Resources",
+    "subtitle": "Can a rehabilitation site sustain itself?",
+    "version": "1.0.0",
+    "mode": "decision",
+    "organisation": "South African Council for Natural Scientific Professions (SACNASP)",
+    "workshop": "Future Scientist Hub | Science Forum South Africa 2026",
+    "location": "CSIR International Convention Centre, Pretoria, South Africa",
+    "scheduled_for": "2026-12-02",
+    "language": "en-ZA",
+    "case_location": {
+      "locality": "Kuruman",
+      "province": "Northern Cape",
+      "country": "South Africa"
+    },
+    "visitor_role": "Soil and ecological scientist reviewing a former borrow pit",
+    "data_classification": "Fictional exhibition cases, measurements and AI outputs",
+    "instructions": [
+      "Read the AI introduction, then examine the case and choose one response.",
+      "Explain the evidence behind your choice before feedback is revealed."
+    ],
+    "presentation": {
+      "field_order": [
+        "ai_introduction",
+        "case_text",
+        "prompt",
+        "options"
+      ],
+      "legacy_scenario": "The scenario field combines the AI introduction and case for players that display a single scenario."
+    },
+    "scoring": {
+      "type": "per_option_points",
+      "question_count": 5,
+      "stage_count": 3,
+      "maximum_score": 20,
+      "points_per_question_max": 4,
+      "score_source": "options[].points",
+      "correct_answer_field": "options[].is_correct",
+      "feedback_timing": "after_submission",
+      "facilitator_guidance": "For a partial-credit numerical or evidence-interpretation answer, ask what the selected quantity or observation actually measures. Award its two points in facilitated scoring only if the participant explains that distinction."
+    },
+    "facilitator": {
+      "debrief_questions": [
+        "Which part of the AI output did you rely on, and what evidence would make you change your decision?"
+      ]
+    },
+    "stages": [
+      {
+        "id": "stage-1",
+        "title": "Investigate",
+        "difficulty": 1,
+        "mission": "Examine the evidence and decide what to check.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "S1",
+            "sequence": 1,
+            "title": "Seventy percent cover",
+            "type": "multiple_choice",
+            "ai_introduction": "A computer-vision model labels vegetation in photographs and reports 70% average cover across the supplied images.",
+            "case_text": "All photographs came from the access road. The handover decision covers the full 12-hectare borrow pit, including steep slopes.",
+            "scenario": "AI in this decision\nA computer-vision model labels vegetation in photographs and reports 70% average cover across the supplied images.\n\nAll photographs came from the access road. The handover decision covers the full 12-hectare borrow pit, including steep slopes.",
+            "prompt": "Which survey would give the strongest site-wide evidence?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Repeat the roadside photographs with a fixed camera height and direction.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Consistent photographs improve repeatability but still omit the slopes."
+              },
+              {
+                "id": "B",
+                "text": "Sample random plots within each slope and soil type on site.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Sampling each distinct terrain type improves coverage of conditions relevant to handover."
+              },
+              {
+                "id": "C",
+                "text": "Walk the longest diagonal and record cover at equally spaced points.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "A transect extends coverage but can miss important soil and slope combinations."
+              },
+              {
+                "id": "D",
+                "text": "Compare the photographs with archival images of the same road verge.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Historical comparison would still describe only the accessible roadside."
+              }
+            ],
+            "correct_option_id": "B",
+            "maximum_points": 4,
+            "explanation": "Sampling each distinct terrain type improves coverage of conditions relevant to handover.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "S2",
+            "sequence": 2,
+            "title": "The seedlings that disappeared",
+            "type": "multiple_choice",
+            "ai_introduction": "A survival model ranks features associated with surviving seedlings. Fencing appears near the top of its list.",
+            "case_text": "Seedlings survived on 65% of fenced plots and 25% of open plots. Every fenced plot also received topsoil. Land users dispute the conclusion that grazing alone caused the difference.",
+            "scenario": "AI in this decision\nA survival model ranks features associated with surviving seedlings. Fencing appears near the top of its list.\n\nSeedlings survived on 65% of fenced plots and 25% of open plots. Every fenced plot also received topsoil. Land users dispute the conclusion that grazing alone caused the difference.",
+            "prompt": "Which comparison would best resolve the dispute?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Count grazing animals near open plots during the following growing season.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Animal counts establish exposure but leave the topsoil difference unresolved."
+              },
+              {
+                "id": "B",
+                "text": "Compare fenced and open plots at a second site with similar rainfall.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Differences in soil and treatment at the second site could obscure the cause."
+              },
+              {
+                "id": "C",
+                "text": "Compare fenced and open plots both with and without added topsoil.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "The four combinations separate the two treatments and allow their interaction to be examined."
+              },
+              {
+                "id": "D",
+                "text": "Measure soil depth in each existing plot before repeating the survival count.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Soil measurements improve diagnosis, but the two treatments still coincide in the original plots."
+              }
+            ],
+            "correct_option_id": "C",
+            "maximum_points": 4,
+            "explanation": "The four combinations separate the two treatments and allow their interaction to be examined.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "Act",
+        "difficulty": 2,
+        "mission": "Choose an intervention under a local constraint.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "S3",
+            "sequence": 3,
+            "title": "A storm exposes the bottleneck",
+            "type": "multiple_choice",
+            "ai_introduction": "Image analysis combines terrain and post-storm photographs to highlight strips where soil movement is likely.",
+            "case_text": "Marked seed and topsoil washed downslope from bare strips. Level strips retained both and germinated well. The budget covers one field trial.",
+            "scenario": "AI in this decision\nImage analysis combines terrain and post-storm photographs to highlight strips where soil movement is likely.\n\nMarked seed and topsoil washed downslope from bare strips. Level strips retained both and germinated well. The budget covers one field trial.",
+            "prompt": "Which trial would most directly test what limits recovery?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Compare runoff barriers with untreated strips using equal seed and topsoil.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Changing runoff control while holding planting inputs constant tests the observed mechanism."
+              },
+              {
+                "id": "B",
+                "text": "Compare two indigenous seed mixes using the existing application rate.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Species choice may matter but does not directly test the observed washout."
+              },
+              {
+                "id": "C",
+                "text": "Add deeper topsoil to bare strips and inspect them after rain.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This explores soil retention but lacks a matched comparison for the effect of runoff."
+              },
+              {
+                "id": "D",
+                "text": "Increase seed density on alternating bare strips before the next storm.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "More seed may still wash away. The test changes supply rather than retention."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "Changing runoff control while holding planting inputs constant tests the observed mechanism.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "S4",
+            "sequence": 4,
+            "title": "What is a successful hectare worth?",
+            "type": "multiple_choice",
+            "ai_introduction": "A planning tool ranks treatments by spending per planted hectare. The funding decision uses cost per hectare meeting the survival target.",
+            "case_text": "Treatment A cost R12,000 per hectare and 40% of equal-sized plots succeeded. Treatment B cost R18,000 and 75% succeeded.",
+            "scenario": "AI in this decision\nA planning tool ranks treatments by spending per planted hectare. The funding decision uses cost per hectare meeting the survival target.\n\nTreatment A cost R12,000 per hectare and 40% of equal-sized plots succeeded. Treatment B cost R18,000 and 75% succeeded.",
+            "prompt": "Which estimate should guide the choice?",
+            "options": [
+              {
+                "id": "A",
+                "text": "A at R12,000 versus B at R18,000, using treated area.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "These are costs per planted hectare and omit the success rates."
+              },
+              {
+                "id": "B",
+                "text": "A at R4,800 versus B at R13,500, multiplying by success rates.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Multiplication understates the cost of achieving a full successful hectare."
+              },
+              {
+                "id": "C",
+                "text": "B at R18,000 per planted hectare, reporting its higher survival separately.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "The preferred treatment is identified, but the requested success-adjusted cost is missing."
+              },
+              {
+                "id": "D",
+                "text": "B at R24,000 versus A at R30,000, adjusting for successful area.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "R18,000 ÷ 0.75 = R24,000. R12,000 ÷ 0.40 = R30,000."
+              }
+            ],
+            "correct_option_id": "D",
+            "maximum_points": 4,
+            "explanation": "R18,000 ÷ 0.75 = R24,000. R12,000 ÷ 0.40 = R30,000.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "Defend",
+        "difficulty": 3,
+        "mission": "Defend a professional recommendation.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "S5",
+            "sequence": 5,
+            "title": "A green site at handover",
+            "type": "multiple_choice",
+            "ai_introduction": "A satellite image classifier compares recent and earlier imagery. A site-wide vegetation score produces a recovered label.",
+            "case_text": "The flats meet the indigenous-cover target. The slopes still lose soil after storms. Separate handover of mapped sections is permitted. Land users need access to the flats this season.",
+            "scenario": "AI in this decision\nA satellite image classifier compares recent and earlier imagery. A site-wide vegetation score produces a recovered label.\n\nThe flats meet the indigenous-cover target. The slopes still lose soil after storms. Separate handover of mapped sections is permitted. Land users need access to the flats this season.",
+            "prompt": "What handover recommendation can you defend?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Defer the whole handover until slopes pass a post-storm inspection.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This protects the slopes but unnecessarily delays access to verified flats."
+              },
+              {
+                "id": "B",
+                "text": "Hand over verified flats and retain slope obligations with a post-storm test.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Section-specific handover gives access where evidence supports it and preserves a measurable slope obligation."
+              },
+              {
+                "id": "C",
+                "text": "Hand over the whole site using area-weighted cover and document the slope exception.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "An overall average can conceal a section that still fails its rehabilitation objective."
+              },
+              {
+                "id": "D",
+                "text": "Grant seasonal access across the site and reassess vegetation after the rains.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "This opens eroding slopes before the unresolved problem has been addressed."
+              }
+            ],
+            "correct_option_id": "B",
+            "maximum_points": 4,
+            "explanation": "Section-specific handover gives access where evidence supports it and preserves a measurable slope obligation.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      }
+    ]
+  }
+}

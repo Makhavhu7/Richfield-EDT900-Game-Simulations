@@ -28,33 +28,50 @@
     const GAME_OPTIONS = [
         {
             id: "sim0",
-            label: "Simulation 0",
-            maximum: 300,
-            questions: 15
+            label: "Simulation 1",
+            title: "Green Economy",
+            maximum: 20,
+            questions: 5
         },
         {
             id: "sim1",
-            label: "Simulation 1",
-            maximum: 180,
-            questions: 9
+            label: "Simulation 2",
+            title: "Digital & Data",
+            maximum: 20,
+            questions: 5
         },
         {
             id: "sim2",
-            label: "Simulation 2",
-            maximum: 180,
-            questions: 9
+            label: "Simulation 3",
+            title: "Water Security",
+            maximum: 20,
+            questions: 5
+        },
+        {
+            id: "sim3",
+            label: "Simulation 4",
+            title: "Sustainable Resources",
+            maximum: 20,
+            questions: 5
+        },
+        {
+            id: "sim4",
+            label: "Simulation 5",
+            title: "Resilient Communities",
+            maximum: 20,
+            questions: 5
         }
     ];
 
     const GAME_IDS = GAME_OPTIONS.map(game => game.id);
 
     const MAXIMUM = {
-        sim0: 300,
-        sim1: 180,
-        sim2: 180,
-        sim3: 300,
-        sim4: 180,
-        total: 660
+        sim0: 20,
+        sim1: 20,
+        sim2: 20,
+        sim3: 20,
+        sim4: 20,
+        total: 100
     };
 
     const SEED_ADMINS = [
@@ -220,7 +237,7 @@
             maximum: MAXIMUM.total,
             answered: 0,
             correct: 0,
-            questions: 25,
+            questions: GAME_OPTIONS.reduce((sum, option) => sum + option.questions, 0),
             games: {}
         };
 
@@ -252,7 +269,7 @@
             summary.games[id] = {
                 id,
                 label,
-                title: label,
+                title: option.title || label,
                 points,
                 maximum,
                 answered,
@@ -608,7 +625,9 @@
                 games: {
                     sim0: emptyGame(),
                     sim1: emptyGame(),
-                    sim2: emptyGame()
+                    sim2: emptyGame(),
+                    sim3: emptyGame(),
+                    sim4: emptyGame()
                 }
             };
 

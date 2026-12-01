@@ -480,40 +480,43 @@ class FakeEvent {
 }
 
 const gameFiles = {
-    sim0: "assets/data/EDT900_Simulation_0_AI_Detective.json",
-
-    sim1: "assets/data/" +
-        "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json",
-
-    sim2: "assets/data/" +
-        "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json"
+    sim0: "assets/data/01_green-economy.json",
+    sim1: "assets/data/02_digital-data.json",
+    sim2: "assets/data/03_water-security.json",
+    sim3: "assets/data/04_sustainable-resources.json",
+    sim4: "assets/data/05_resilient-communities.json"
 };
+
+const GAME_IDS = Object.keys(gameFiles);
 
 const answerKey = {};
 const pointsKey = {};
+const optionPointsKey = {};
 const maximumByGame = {};
 
 Object.entries(gameFiles).forEach(([id, file]) => {
     const data = JSON.parse(
         fs.readFileSync(path.join(root, file), "utf8")
-    );
+    ).simulation;
 
-    const groups = data.stages || data.levels_data;
     let maximum = 0;
 
-    groups.forEach(group => {
-        (group.problems_list || group.problems)
-            .forEach(problem => {
-                answerKey[problem.problem_id] =
-                    String(problem.correct_answer)
-                        .trim()
-                        .toUpperCase();
+    data.stages.forEach(stage => {
+        stage.questions.forEach(question => {
+            answerKey[question.id] =
+                String(question.correct_option_id).trim().toUpperCase();
 
-                pointsKey[problem.problem_id] =
-                    Number(problem.reward_africoin);
+            pointsKey[question.id] = Number(question.maximum_points);
 
-                maximum += Number(problem.reward_africoin);
-            });
+            optionPointsKey[question.id] = Object.fromEntries(
+                question.options.map(option => [
+                    String(option.id).toUpperCase(),
+                    Number(option.points)
+                ])
+            );
+
+            maximum += Number(question.maximum_points);
+        });
     });
 
     maximumByGame[id] = maximum;
@@ -558,7 +561,7 @@ const fakeUser = () => ({
             0
         ),
 
-        maximum: 660,
+        maximum: 100,
         games: {}
     }
 });
@@ -575,9 +578,8 @@ window.GameApi = {
         const correct =
             payload.answer === answerKey[payload.questionId];
 
-        const points = correct
-            ? pointsKey[payload.questionId] || 0
-            : 0;
+        const points =
+            optionPointsKey[payload.questionId]?.[payload.answer] || 0;
 
         return {
             status: 200,
@@ -667,11 +669,9 @@ async function waitFor(test, label, timeout) {
 async function playGame(prefix, options) {
     const settings = options || {};
 
-    const hubButtonIds = {
-        sim0: "openSim0Game",
-        sim1: "openSim1Game",
-        sim2: "openSim2Game"
-    };
+    const hubButtonIds = Object.fromEntries(
+        GAME_IDS.map(id => [id, "openSim" + id.slice(3) + "Game"])
+    );
 
     const hubButton = await waitFor(
         () => {
@@ -701,7 +701,9 @@ async function playGame(prefix, options) {
     let answered = 0;
     let sawIncorrect = 0;
     let sawCorrect = 0;
+    let sawPartial = 0;
     let wrongDone = false;
+    let partialDone = false;
 
     for (let guard = 0; guard < 40; guard += 1) {
         const radios = document.querySelectorAll(
@@ -717,15 +719,21 @@ async function playGame(prefix, options) {
             .slice(prefix.length + 1);
 
         const answer = answerKey[problemId];
+        const optionPoints = optionPointsKey[problemId];
         const wantWrong =
             settings.wrongOn === answered && !wrongDone;
+        const wantPartial =
+            settings.partialOn === answered && !partialDone;
 
         wrongDone = wrongDone || wantWrong;
+        partialDone = partialDone || wantPartial;
 
         const target = radios.find(radio =>
             wantWrong
-                ? radio.value !== answer
-                : radio.value === answer
+                ? optionPoints[radio.value] === 0
+                : wantPartial
+                    ? optionPoints[radio.value] === 2
+                    : radio.value === answer
         );
 
         target.checked = true;
@@ -747,6 +755,8 @@ async function playGame(prefix, options) {
 
         if (status.textContent.startsWith("Correct")) {
             sawCorrect += 1;
+        } else if (status.textContent.startsWith("Partly right")) {
+            sawPartial += 1;
         } else {
             sawIncorrect += 1;
         }
@@ -782,6 +792,7 @@ async function playGame(prefix, options) {
         answered,
         sawCorrect,
         sawIncorrect,
+        sawPartial,
         welcomeText,
         results,
 
@@ -816,44 +827,20 @@ document.dispatchEvent(new FakeEvent("DOMContentLoaded"));
             "the simulation hub"
         );
 
-        check("The hub enabled the Simulation 0 button", Boolean(hubButton));
+        check("The hub enabled the Simulation 1 button", Boolean(hubButton));
 
-        const expected = {};
-
-        Object.entries(gameFiles).forEach(([id, file]) => {
-            const data = JSON.parse(
-                fs.readFileSync(path.join(root, file), "utf8")
-            );
-
-            const groups = data.stages || data.levels_data;
-
-            const problems = groups.flatMap(
-                group => group.problems_list || group.problems
-            );
-
-            expected[id] = {
-                count: problems.length,
-
-                maximum: problems.reduce(
-                    (sum, problem) =>
-                        sum + Number(problem.reward_africoin),
-                    0
-                )
-            };
-        });
-
-        ["sim0", "sim1", "sim2"].forEach(id => {
+        GAME_IDS.forEach(id => {
             check(
-                "The " + id + " hub card shows the real count and maximum",
+                "The " + id + " hub card shows 5 problems and 20 AfriCOIN",
                 document
                     .getElementById(id + "CardQuestions")
-                    .textContent.trim() ===
-                    String(expected[id].count) &&
+                    .textContent.trim() === "5" &&
 
                 document
                     .getElementById(id + "CardScore")
                     .textContent.trim() ===
-                    String(expected[id].maximum)
+                    String(maximumByGame[id]) &&
+                maximumByGame[id] === 20
             );
 
             check(
@@ -874,7 +861,7 @@ document.dispatchEvent(new FakeEvent("DOMContentLoaded"));
 
                 return button && !button.disabled ? button : null;
             },
-            "the Simulation 1 hub button"
+            "the Simulation 2 hub button"
         );
 
         sim1Hub.click();
@@ -890,82 +877,62 @@ document.dispatchEvent(new FakeEvent("DOMContentLoaded"));
         );
 
         check(
-            "The welcome screen lists the badges to unlock",
-            welcome.includes("Badges to unlock")
+            "The welcome screen explains partial credit",
+            welcome.includes("partly right answer still earns")
         );
 
-        const sim0 = await playGame("sim0", { wrongOn: 1 });
+        check(
+            "The welcome screen lists each stage mission",
+            welcome.includes("Your mission, stage by stage") &&
+            welcome.includes("Investigate")
+        );
+
+        const sim0 = await playGame("sim0", { wrongOn: 1, partialOn: 3 });
 
         check(
-            "Simulation 0 answered all 15 problems",
-            sim0.answered === 15,
+            "Simulation 1 answered all 5 problems",
+            sim0.answered === 5,
             String(sim0.answered)
         );
 
         check(
-            "Simulation 0 showed 14 correct and 1 incorrect feedback panel",
-            sim0.sawCorrect === 14 && sim0.sawIncorrect === 1,
+            "Simulation 1 showed 3 correct, 1 partly right and 1 incorrect panel",
+            sim0.sawCorrect === 3 &&
+            sim0.sawPartial === 1 &&
+            sim0.sawIncorrect === 1,
             JSON.stringify({
                 correct: sim0.sawCorrect,
+                partial: sim0.sawPartial,
                 incorrect: sim0.sawIncorrect
             })
         );
 
         check(
-            "Simulation 0 scores 290 of 300 with one wrong 10 AfriCOIN answer",
-            sim0.score === "290",
+            "Simulation 1 scores 14 of 20 (one 0-point, one 2-point answer)",
+            sim0.score === "14",
             sim0.score
         );
 
         check(
-            "Simulation 0 shows the published score band",
-            sim0.band.length > 3,
-            sim0.band
-        );
-
-        check(
-            "Simulation 0 unlocked its stage badges",
-            sim0.results.textContent.includes("unlocked")
-        );
-
-        check(
-            "The Simulation 0 results screen offers a replay",
+            "The Simulation 1 results screen offers a replay",
             Boolean(document.getElementById("sim0Restart"))
         );
 
-        const sim1 = await playGame("sim1");
+        for (const id of ["sim1", "sim2", "sim3", "sim4"]) {
+            const run = await playGame(id);
 
-        check(
-            "Simulation 1 answered all 9 problems",
-            sim1.answered === 9,
-            String(sim1.answered)
-        );
-
-        check(
-            "Simulation 1 reaches the full 180 AfriCOIN",
-            sim1.score === "180",
-            sim1.score
-        );
-
-        const sim2 = await playGame("sim2");
-
-        check(
-            "Simulation 2 answered all 9 problems",
-            sim2.answered === 9,
-            String(sim2.answered)
-        );
-
-        check(
-            "Simulation 2 reaches the full 180 AfriCOIN",
-            sim2.score === "180",
-            sim2.score
-        );
+            check(
+                id + " answered all 5 problems and reached 20 AfriCOIN",
+                run.answered === 5 && run.score === "20",
+                run.answered + " / " + run.score
+            );
+        }
 
         check(
             "Every answer was submitted with its simulation id",
-            submissions.length === 33 &&
+            submissions.length === 25 &&
             submissions.every(entry =>
-                ["sim0", "sim1", "sim2"].includes(entry.gameId)
+                GAME_IDS.includes(entry.gameId)
             ),
             String(submissions.length)
         );
@@ -977,17 +944,17 @@ document.dispatchEvent(new FakeEvent("DOMContentLoaded"));
         );
 
         check(
-            "The page fetched all three simulation files",
-            fetchCalls.filter(url => url.includes("EDT900_")).length === 3,
+            "The page fetched all five simulation files",
+            fetchCalls.filter(url => /assets\/data\/0[1-5]_/.test(url)).length === 5,
             String(fetchCalls.length)
         );
 
-        document.getElementById("sim2Restart").click();
+        document.getElementById("sim4Restart").click();
         await sleep(40);
 
         check(
             "The replay button starts the simulation again",
-            Boolean(document.getElementById("sim2Options"))
+            Boolean(document.getElementById("sim4Options"))
         );
     } catch (error) {
         failed += 1;

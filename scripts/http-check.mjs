@@ -240,7 +240,7 @@ check(
 
 const gameData = await send(
     "GET",
-    "/assets/data/EDT900_Simulation_0_AI_Detective.json"
+    "/assets/data/01_green-economy.json"
 );
 
 check(
@@ -258,9 +258,11 @@ check(
 );
 
 for (const file of [
-    "EDT900_Simulation_0_AI_Detective.json",
-    "EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json",
-    "EDT900_Major_Simulation_2_Africa_2035_Boardroom.json"
+    "01_green-economy.json",
+    "02_digital-data.json",
+    "03_water-security.json",
+    "04_sustainable-resources.json",
+    "05_resilient-communities.json"
 ]) {
     const content = await send(
         "GET",
@@ -316,61 +318,61 @@ const me = await send("GET", "/api/me", { jar: playerJar });
 check(
     "The signed-in player can read their own points",
     me.status === 200 &&
-    JSON.parse(me.text).user.points.maximum === 660
+    JSON.parse(me.text).user.points.maximum === 100
 );
 
 const gameOne = JSON.parse(
     (
         await send(
             "GET",
-            "/assets/data/EDT900_Simulation_0_AI_Detective.json"
+            "/assets/data/01_green-economy.json"
         )
     ).text
 );
 
-const firstPuzzle = gameOne.stages[0].problems_list[0];
+const firstPuzzle = gameOne.simulation.stages[0].questions[0];
 
 const answer = await send("POST", "/api/answers", {
     jar: playerJar,
 
     body: {
         gameId: "sim0",
-        questionId: firstPuzzle.problem_id,
-        answer: firstPuzzle.correct_answer
+        questionId: firstPuzzle.id,
+        answer: firstPuzzle.correct_option_id
     }
 });
 
 check(
-    "A correct Simulation 0 answer is scored on the server",
+    "A best Simulation 1 answer is scored on the server",
     answer.status === 200 &&
-    JSON.parse(answer.text).awarded === 10
+    JSON.parse(answer.text).awarded === 4
 );
 
 const gameTwo = JSON.parse(
     (
         await send(
             "GET",
-            "/assets/data/EDT900_Major_Simulation_1_Gauteng_Smart_Supply.json"
+            "/assets/data/02_digital-data.json"
         )
     ).text
 );
 
-const supplyProblem = gameTwo.levels_data[0].problems[0];
+const supplyProblem = gameTwo.simulation.stages[0].questions[0];
 
 const round = await send("POST", "/api/answers", {
     jar: playerJar,
 
     body: {
         gameId: "sim1",
-        questionId: supplyProblem.problem_id,
-        answer: supplyProblem.correct_answer
+        questionId: supplyProblem.id,
+        answer: supplyProblem.correct_option_id
     }
 });
 
 check(
-    "A correct Simulation 1 answer is scored on the server",
+    "A best Simulation 2 answer is scored on the server",
     round.status === 200 &&
-    JSON.parse(round.text).awarded === 10
+    JSON.parse(round.text).awarded === 4
 );
 
 const totals = JSON.parse(
@@ -378,10 +380,11 @@ const totals = JSON.parse(
 ).user.points;
 
 check(
-    "The account keeps 20 of 660 AfriCOIN",
-    totals.total === 20 &&
-    totals.games.sim0.points === 10 &&
-    totals.games.sim1.points === 10,
+    "The account keeps 8 of 100 AfriCOIN",
+    totals.total === 8 &&
+    totals.maximum === 100 &&
+    totals.games.sim0.points === 4 &&
+    totals.games.sim1.points === 4,
     JSON.stringify(totals.games)
 );
 
@@ -417,7 +420,7 @@ check(
     users.status === 200 &&
     usersBody.users.length === 1 &&
     usersBody.users[0].email === email &&
-    usersBody.users[0].points.total === 20,
+    usersBody.users[0].points.total === 8,
     JSON.stringify(usersBody.summary)
 );
 
@@ -488,7 +491,7 @@ check(
     Array.isArray(usersFile) &&
     usersFile.length === 1 &&
     usersFile[0].email === email &&
-    usersFile[0].games.sim0.questions[firstPuzzle.problem_id].best === 10,
+    usersFile[0].games.sim0.questions[firstPuzzle.id].best === 4,
     JSON.stringify(usersFile[0] && usersFile[0].games)
 );
 

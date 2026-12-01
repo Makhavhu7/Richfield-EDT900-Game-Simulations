@@ -1,0 +1,320 @@
+{
+  "simulation": {
+    "id": "sacnasp-resilient-communities-2026",
+    "slug": "resilient-communities",
+    "title": "Resilient Communities",
+    "subtitle": "Can a flood warning reach households in time?",
+    "version": "1.0.0",
+    "mode": "decision",
+    "organisation": "South African Council for Natural Scientific Professions (SACNASP)",
+    "workshop": "Future Scientist Hub | Science Forum South Africa 2026",
+    "location": "CSIR International Convention Centre, Pretoria, South Africa",
+    "scheduled_for": "2026-12-02",
+    "language": "en-ZA",
+    "case_location": {
+      "locality": "eThekwini",
+      "province": "KwaZulu-Natal",
+      "country": "South Africa"
+    },
+    "visitor_role": "Environmental scientist supporting ward representatives and a municipal disaster-management team",
+    "data_classification": "Fictional exhibition cases, measurements and AI outputs",
+    "instructions": [
+      "Read the AI introduction, then examine the case and choose one response.",
+      "Explain the evidence behind your choice before feedback is revealed."
+    ],
+    "presentation": {
+      "field_order": [
+        "ai_introduction",
+        "case_text",
+        "prompt",
+        "options"
+      ],
+      "legacy_scenario": "The scenario field combines the AI introduction and case for players that display a single scenario."
+    },
+    "scoring": {
+      "type": "per_option_points",
+      "question_count": 5,
+      "stage_count": 3,
+      "maximum_score": 20,
+      "points_per_question_max": 4,
+      "score_source": "options[].points",
+      "correct_answer_field": "options[].is_correct",
+      "feedback_timing": "after_submission",
+      "facilitator_guidance": "For a partial-credit numerical or evidence-interpretation answer, ask what the selected quantity or observation actually measures. Award its two points in facilitated scoring only if the participant explains that distinction."
+    },
+    "facilitator": {
+      "debrief_questions": [
+        "Which part of the AI output did you rely on, and what evidence would make you change your decision?"
+      ]
+    },
+    "stages": [
+      {
+        "id": "stage-1",
+        "title": "Investigate",
+        "difficulty": 1,
+        "mission": "Examine the evidence and decide what to check.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "R1",
+            "sequence": 1,
+            "title": "Ninety percent of whom?",
+            "type": "multiple_choice",
+            "ai_introduction": "An AI dashboard summarises network delivery receipts from a flood-warning drill. Its headline reads “90% reached”.",
+            "case_text": "A message reached 900 of 1,000 registered phones. The area has about 2,000 households. Some registered several phones and others registered none.",
+            "scenario": "AI in this decision\nAn AI dashboard summarises network delivery receipts from a flood-warning drill. Its headline reads “90% reached”.\n\nA message reached 900 of 1,000 registered phones. The area has about 2,000 households. Some registered several phones and others registered none.",
+            "prompt": "What does the 90% establish?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Approximately 45% of households received at least one drill message.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Dividing 900 by 2,000 assumes one registered phone per household."
+              },
+              {
+                "id": "B",
+                "text": "Around 90% of households with mobile access received the warning.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This identifies a coverage limitation, but registered phones and connected households are different populations."
+              },
+              {
+                "id": "C",
+                "text": "The network delivered the message to 90% of registered phones.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "900 ÷ 1,000 measures device delivery. It cannot establish household reach, comprehension or action."
+              },
+              {
+                "id": "D",
+                "text": "At least 900 separate households had access to the warning.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Several phones can belong to one household, so 900 is not a lower bound."
+              }
+            ],
+            "correct_option_id": "C",
+            "maximum_points": 4,
+            "explanation": "900 ÷ 1,000 measures device delivery. It cannot establish household reach, comprehension or action.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "R2",
+            "sequence": 2,
+            "title": "The voices missing from the drill",
+            "type": "multiple_choice",
+            "ai_introduction": "A language model groups online comments by meaning and language. Most survey respondents appear to have understood the instructions.",
+            "case_text": "Ward representatives say riverside tenants and older residents rarely completed the online survey.",
+            "scenario": "AI in this decision\nA language model groups online comments by meaning and language. Most survey respondents appear to have understood the instructions.\n\nWard representatives say riverside tenants and older residents rarely completed the online survey.",
+            "prompt": "What follow-up best tests their understanding?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sample households in both groups and ask them to explain the intended action.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Directly sampling underrepresented groups and asking for a paraphrase tests comprehension."
+              },
+              {
+                "id": "B",
+                "text": "Offer the original survey in isiZulu and extend the online response period.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "Language access helps, but the online survey can still exclude the same households."
+              },
+              {
+                "id": "C",
+                "text": "Ask ward representatives to estimate how many residents understood the drill instructions.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Representatives offer local insight but cannot demonstrate individual comprehension."
+              },
+              {
+                "id": "D",
+                "text": "Interview more registered phone users until each ward reaches its target response count.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Ward quotas do not ensure that the missing groups participate."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "Directly sampling underrepresented groups and asking for a paraphrase tests comprehension.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-2",
+        "title": "Act",
+        "difficulty": 2,
+        "mission": "Choose an intervention under a local constraint.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "R3",
+            "sequence": 3,
+            "title": "Which route earns the budget?",
+            "type": "multiple_choice",
+            "ai_introduction": "A route-planning model ranks loudspeaker routes by households contacted. The municipality wants to add households beyond those already reached by SMS.",
+            "case_text": "SMS reached 600 households, the existing loudspeaker route reached 400, and 350 received both. A proposed route serves an uncovered settlement of 180 households.",
+            "scenario": "AI in this decision\nA route-planning model ranks loudspeaker routes by households contacted. The municipality wants to add households beyond those already reached by SMS.\n\nSMS reached 600 households, the existing loudspeaker route reached 400, and 350 received both. A proposed route serves an uncovered settlement of 180 households.",
+            "prompt": "Which figure most directly explains the case for redirecting the team?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The channels produced 1,000 household contacts across the completed drill area.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Adding contacts double-counts households reached by both channels."
+              },
+              {
+                "id": "B",
+                "text": "The loudspeaker reached 400 households along the route used in the drill.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Total loudspeaker reach includes households that already received an SMS."
+              },
+              {
+                "id": "C",
+                "text": "Together the two channels reached 650 distinct households on existing routes.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This correctly measures overall coverage, but does not directly state the route’s additional contribution."
+              },
+              {
+                "id": "D",
+                "text": "The existing loudspeaker route added 50 households beyond those reached by SMS.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "400 − 350 = 50 additional households. The 180 in the new area are potential reach to verify."
+              }
+            ],
+            "correct_option_id": "D",
+            "maximum_points": 4,
+            "explanation": "400 − 350 = 50 additional households. The 180 in the new area are potential reach to verify.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          },
+          {
+            "id": "R4",
+            "sequence": 4,
+            "title": "Faster message, slower action",
+            "type": "multiple_choice",
+            "ai_introduction": "A decision tool ranks warning messages using matched drills. The team chooses which performance measure guides the ranking.",
+            "case_text": "A reached phones in two minutes and 55% of households acted within 15 minutes. B arrived in four minutes and 78% acted within 15 minutes. Timely household action is the agreed objective.",
+            "scenario": "AI in this decision\nA decision tool ranks warning messages using matched drills. The team chooses which performance measure guides the ranking.\n\nA reached phones in two minutes and 55% of households acted within 15 minutes. B arrived in four minutes and 78% acted within 15 minutes. Timely household action is the agreed objective.",
+            "prompt": "What should drive the next trial?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Prioritise A and use the delivery advantage to send a reminder.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Faster delivery is promising, but the proposed reminder has no measured action outcome."
+              },
+              {
+                "id": "B",
+                "text": "Advance B and test whether its action advantage holds in uncovered groups.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "B performed better on the agreed outcome. Testing underrepresented groups checks whether the advantage transfers."
+              },
+              {
+                "id": "C",
+                "text": "Retain both and select the message with lower cost per phone reached.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "Cost per delivery does not measure whether a household acts in time."
+              },
+              {
+                "id": "D",
+                "text": "Prioritise B locally and compare message delivery speeds in the new wards.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "The local choice follows the action evidence, but the new trial measures a different outcome."
+              }
+            ],
+            "correct_option_id": "B",
+            "maximum_points": 4,
+            "explanation": "B performed better on the agreed outcome. Testing underrepresented groups checks whether the advantage transfers.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      },
+      {
+        "id": "stage-3",
+        "title": "Defend",
+        "difficulty": 3,
+        "mission": "Defend a professional recommendation.",
+        "unlock_threshold_pct": 0,
+        "questions": [
+          {
+            "id": "R5",
+            "sequence": 5,
+            "title": "Would you certify readiness?",
+            "type": "multiple_choice",
+            "ai_introduction": "A model combines delivery, comprehension and response data into a readiness score. Two successful daytime drills lift it above the proposed threshold.",
+            "case_text": "Neither drill included night-shift households or a settlement with weak coverage. One further drill is possible before the municipality’s public briefing.",
+            "scenario": "AI in this decision\nA model combines delivery, comprehension and response data into a readiness score. Two successful daytime drills lift it above the proposed threshold.\n\nNeither drill included night-shift households or a settlement with weak coverage. One further drill is possible before the municipality’s public briefing.",
+            "prompt": "What do you advise?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Test night-shift households and weak-coverage residents together and report readiness by tested group.",
+                "is_correct": true,
+                "points": 4,
+                "assessment": "best",
+                "feedback": "Targeted recruitment of night-shift households and weak-coverage residents tests both evidence gaps before reporting."
+              },
+              {
+                "id": "B",
+                "text": "Report daytime readiness and survey the remaining groups about their likely responses.",
+                "is_correct": false,
+                "points": 2,
+                "assessment": "partial",
+                "feedback": "This limits the initial claim, but stated intentions provide weaker evidence than a drill."
+              },
+              {
+                "id": "C",
+                "text": "Repeat the daytime drill across more households to improve the overall success estimate.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "A larger daytime sample cannot establish performance in the two missing settings."
+              },
+              {
+                "id": "D",
+                "text": "Run an evening drill on the existing route and extrapolate to comparable settlements.",
+                "is_correct": false,
+                "points": 0,
+                "assessment": "needs_review",
+                "feedback": "This tests time of day but leaves the weak-coverage settlement unobserved."
+              }
+            ],
+            "correct_option_id": "A",
+            "maximum_points": 4,
+            "explanation": "Targeted recruitment of night-shift households and weak-coverage residents tests both evidence gaps before reporting.",
+            "reflection_prompt": "What evidence supports your choice, and where does the strongest competing option fall short?"
+          }
+        ]
+      }
+    ]
+  }
+}
