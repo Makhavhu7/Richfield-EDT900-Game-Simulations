@@ -18,7 +18,7 @@
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/auth.css?v=4" rel="stylesheet">
 
-    <link href="assets/css/theme.css" rel="stylesheet">
+    <link href="assets/css/theme.css?v=2" rel="stylesheet">
 </head>
 
 <body class="auth-page">
@@ -34,14 +34,22 @@
                 </span>
             </a>
 
-            <div class="account-chip" id="adminChip" hidden>
-                <span class="account-name">
-                    Admin: <span id="adminName">admin</span>
-                </span>
+            <div class="nav-actions">
+                <div class="account-chip" id="adminChip" hidden>
+                    <span class="account-name">
+                        Admin: <span id="adminName">admin</span>
+                    </span>
 
-                <button class="account-signout" id="adminSignOut" type="button">
-                    Sign out
-                </button>
+                    <button class="account-signout" id="adminSignOut" type="button">
+                        Sign out
+                    </button>
+                </div>
+
+                <span class="nav-divider" aria-hidden="true"></span>
+
+                <a class="partner-logo" href="https://www.sacnasp.org.za" target="_blank" rel="noopener" aria-label="SACNASP website (opens in a new tab)">
+                    <img src="assets/images/sacnasp-logo.svg" alt="SACNASP - South African Council for Natural Scientific Professions" width="255" height="88">
+                </a>
             </div>
         </div>
     </header>

@@ -745,3 +745,73 @@ a:hover {
         font-size: 17px;
     }
 }
+
+/*------------------------- SACNASP partner logo -------------------------*/
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* No divider while the account chip next to it is hidden. */
+.nav-actions > [hidden] + .nav-divider {
+    display: none;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--gla-line);
+}
+
+.partner-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.partner-logo img {
+    display: block;
+    height: 44px;
+    width: auto;
+}
+
+/* Home poster: the logo sits top-right, like a letterhead, on a white card. */
+.poster-partner {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+}
+
+.partner-logo-card {
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid var(--gla-line);
+    border-radius: 10px;
+}
+
+.partner-logo-card img {
+    height: 40px;
+}
+
+@media (max-width: 720px) {
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .nav-divider {
+        display: none;
+    }
+
+    .partner-logo img {
+        height: 34px;
+    }
+}
+
+@media (max-width: 420px) {
+    .partner-logo img {
+        height: 28px;
+    }
+}

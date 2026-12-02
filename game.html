@@ -16,7 +16,7 @@
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/quiz-games.css" rel="stylesheet">
     <link href="assets/css/auth.css" rel="stylesheet">
-    <link href="assets/css/theme.css" rel="stylesheet">
+    <link href="assets/css/theme.css?v=2" rel="stylesheet">
 </head>
 
 <body>
@@ -31,12 +31,20 @@
                 </span>
             </a>
 
-            <div class="account-chip ms-auto" id="accountChip" hidden>
-                <span class="account-name" data-user-name></span>
-                <span class="account-points" data-user-points>0 / 100</span>
-                <button class="account-signout" type="button" data-sign-out hidden>
-                    Sign out
-                </button>
+            <div class="nav-actions ms-auto">
+                <div class="account-chip" id="accountChip" hidden>
+                    <span class="account-name" data-user-name></span>
+                    <span class="account-points" data-user-points>0 / 100</span>
+                    <button class="account-signout" type="button" data-sign-out hidden>
+                        Sign out
+                    </button>
+                </div>
+
+                <span class="nav-divider" aria-hidden="true"></span>
+
+                <a class="partner-logo" href="https://www.sacnasp.org.za" target="_blank" rel="noopener" aria-label="SACNASP website (opens in a new tab)">
+                    <img src="assets/images/sacnasp-logo.svg" alt="SACNASP - South African Council for Natural Scientific Professions" width="255" height="88">
+                </a>
             </div>
         </div>
     </nav>
